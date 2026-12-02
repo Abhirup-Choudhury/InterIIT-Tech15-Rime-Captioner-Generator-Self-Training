@@ -1,0 +1,16 @@
+{
+ "ids_in_list": 10000,
+ "usable": 9415,
+ "skipped": {
+  "not_in_pool": 585,
+  "no_gt_claims": 0,
+  "no_transcript": 0
+ },
+ "test64": 64,
+ "calib200": 200,
+ "train": 9151,
+ "languages": {
+  "hindi": 4217,
+  "tamil": 5198
+ }
+}

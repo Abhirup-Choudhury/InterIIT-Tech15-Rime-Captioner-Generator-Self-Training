@@ -1,0 +1,48 @@
+{
+  "_comment": "PLACEHOLDER registry built from the v3.1 snapshot in the task prompt plus the two schema-3.2 additions (emphasis, relaxed) at their ASSUMED places. If the team repo has schema/atoms_v3.json or converter_api/common/schema.py, REPLACE this file with the real one and run `python -m scripts.gen_atoms_md` and the tests. Nothing in scoring code copies these lists.",
+  "schema_version": "3.2",
+  "api_schema_version": "api-3",
+  "groups": ["A1_prosody", "A2_speaker_channel", "B_voice", "C_sounds", "D_intent"],
+  "claim_fields": ["evidence", "atom", "value", "number", "start", "end", "polarity", "level", "hedged", "count", "note"],
+  "polarity_values": ["present", "absent"],
+  "level_values": ["slight", "clear"],
+  "hedge_words": ["seems", "perhaps", "possibly", "likely", "may", "might", "suggests", "apparently"],
+  "atoms": {
+    "language":          {"group": "A2_speaker_channel", "values": ["hi", "ta"], "unit": null, "filled_by": "metadata"},
+    "gender":            {"group": "A2_speaker_channel", "values": ["male", "female"], "unit": null, "filled_by": "metadata"},
+    "age_group":         {"group": "A2_speaker_channel", "values": ["18-30", "30-45", "45-60", "60+"], "unit": null, "filled_by": "metadata"},
+    "speech_mode":       {"group": "A2_speaker_channel", "values": ["read", "spontaneous", "conversation"], "unit": null, "filled_by": "metadata"},
+    "bandwidth":         {"group": "A2_speaker_channel", "values": ["wideband", "narrowband"], "unit": "kHz", "filled_by": "code"},
+    "noise":             {"group": "A2_speaker_channel", "values": ["digital_silence", "well_below_voice", "clearly_audible", "close_to_voice"], "unit": "dB", "filled_by": "code"},
+    "reverb":            {"group": "A2_speaker_channel", "values": ["none", "short", "audible"], "unit": "ms", "filled_by": "code"},
+
+    "accent":            {"group": "B_voice", "values": ["standard", "regional"], "unit": null, "filled_by": "converter"},
+    "voice_quality":     {"group": "B_voice", "values": ["modal", "breathy", "creaky", "tense", "nasal", "rough", "relaxed"], "unit": null, "filled_by": "converter", "_assumption": "'relaxed' (schema 3.2) placed here as a voice_quality value"},
+    "timbre":            {"group": "B_voice", "values": ["bright", "dark", "neutral"], "unit": null, "filled_by": "converter"},
+    "articulation":      {"group": "B_voice", "values": ["lengthened", "cut_off"], "unit": null, "filled_by": "converter"},
+
+    "median_f0":         {"group": "A1_prosody", "values": [], "unit": "Hz", "filled_by": "code"},
+    "pitch_range":       {"group": "A1_prosody", "values": [], "unit": "st", "filled_by": "code"},
+    "phrase_pitch":      {"group": "A1_prosody", "values": ["highest", "lowest"], "unit": "Hz", "filled_by": "code"},
+    "phrase_ending":     {"group": "A1_prosody", "values": ["rise", "fall", "level"], "unit": "st", "filled_by": "code", "_unit_note": "falls are negative"},
+    "speaking_rate":     {"group": "A1_prosody", "values": ["slow", "average", "fast"], "unit": "syll_per_s", "filled_by": "code"},
+    "pause":             {"group": "A1_prosody", "values": [], "unit": "ms", "filled_by": "code"},
+    "breath_group":      {"group": "A1_prosody", "values": [], "unit": null, "filled_by": "code", "_unit_note": "count or start/end"},
+    "onset":             {"group": "A1_prosody", "values": ["abrupt", "soft"], "unit": null, "filled_by": "code"},
+    "loudness":          {"group": "A1_prosody", "values": ["quieter", "louder", "stable"], "unit": "dB", "filled_by": "code"},
+
+    "event":             {"group": "C_sounds", "values": ["breath", "laugh", "throat_or_cough", "filled_pause", "tone", "any"], "unit": null, "filled_by": "converter"},
+    "background":        {"group": "C_sounds", "values": ["hum", "hiss", "traffic", "voices", "music", "noise"], "unit": null, "filled_by": "converter"},
+    "artifact":          {"group": "C_sounds", "values": ["codec", "clipping", "muffled", "distortion"], "unit": null, "filled_by": "converter"},
+    "room":              {"group": "C_sounds", "values": ["small", "large", "outdoor"], "unit": null, "filled_by": "converter"},
+    "reaction_to_noise": {"group": "C_sounds", "values": ["none", "louder", "slower", "pauses"], "unit": null, "filled_by": "converter"},
+
+    "addressee":         {"group": "D_intent", "values": ["none", "individual", "group"], "unit": null, "filled_by": "converter"},
+    "purpose":           {"group": "D_intent", "values": ["corpus_reading", "explaining", "describing_narrating", "asking_requesting", "conversational", "reflecting", "reassuring"], "unit": null, "filled_by": "converter", "provisional": true},
+    "affect":            {"group": "D_intent", "values": ["neutral", "positive", "negative"], "unit": null, "filled_by": "converter"},
+    "change":            {"group": "D_intent", "values": ["rate", "loudness", "pitch", "voice_quality", "emotion", "intent"], "unit": null, "filled_by": "converter"},
+    "emphasis":          {"group": "B_voice", "values": [], "unit": null, "filled_by": "converter", "_note": "as the real schema 3.2 registry: axis morphology, no values; note = the stressed words; no emphasis = polarity absent"},
+
+    "unmapped":          {"group": "*", "values": ["other"], "unit": null, "filled_by": "converter"}
+  }
+}

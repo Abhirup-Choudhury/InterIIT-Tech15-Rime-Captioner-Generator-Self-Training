@@ -1,0 +1,6 @@
+# 2x RTX 6000 Ada 48 GB, two NUMA nodes: one trainer process per GPU, pinned to its node's cores.
+hw:
+  name: ada2x48
+  gpus: [0, 1]
+  cpu_affinity: ["0-31,64-95", "32-63,96-127"]
+  cpu_workers_per_gpu: 16

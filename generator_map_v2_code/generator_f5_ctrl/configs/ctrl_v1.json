@@ -1,0 +1,129 @@
+{
+ "name": "ctrl_v1",
+ "what": "part 1: SDEdit of DSP-edited templates + references matched to the described pitch (no training); part 2: the control map + consistency loss (Phase 2)",
+ "f5_run": "f5_v1",
+ "f5_ckpt": "generator_f5/checkpoints/f5_v1/full/s1500",
+ "f5_ckpt_tag": "full/s1500",
+ "f5_probe_dir": "probe_full_s1500",
+ "f5_eval_dir": "eval_desc_pick",
+ "probe": {
+  "set": "val_400",
+  "n": 30,
+  "k": 4,
+  "profile": "dev"
+ },
+ "sample": {
+  "w": 2.0,
+  "nfe": 32
+ },
+ "sdedit": {
+  "t0": [
+   0.5,
+   0.7
+  ],
+  "raft_t0": [
+   0.7
+  ]
+ },
+ "check": {
+  "identity_tol": 1e-06,
+  "vram": {
+   "frames_per_batch": 24000,
+   "frames": 1500,
+   "max_gb": 30
+  }
+ },
+ "maps": {
+  "n": null,
+  "workers": 64
+ },
+ "pitchnet": {
+  "steps": 3000,
+  "batch": 32,
+  "frames": 800,
+  "lr": 0.001,
+  "t_min": 0.6,
+  "n_val": 200
+ },
+ "consistency": {
+  "t_min": 0.6,
+  "pause_db": 25,
+  "speech_db": 35,
+  "loud_db": 3,
+  "weights": {
+   "pause": 1.0,
+   "speech": 0.3,
+   "loudness": 1.0,
+   "pitch": 0.5,
+   "range": 0.3,
+   "move": 0.5
+  }
+ },
+ "train": {
+  "seed": 0,
+  "p_drop_both": 0.2,
+  "p_drop_desc": 0.15,
+  "p_drop_map": 0.2,
+  "p_drop_group": 0.15,
+  "ema": 0.999,
+  "max_grad_norm": 1.0,
+  "weight_decay": 0.01,
+  "n_val": 256,
+  "eval_every": 500,
+  "log_every": 25,
+  "a": {
+   "steps": 1500,
+   "warmup": 150,
+   "lr_new": 0.0003,
+   "frames_per_batch": 24000,
+   "max_samples": 48,
+   "checkpointing": true,
+   "consistency": 0.0
+  },
+  "b": {
+   "steps": 3000,
+   "warmup": 300,
+   "lr_new": 0.0001,
+   "lr_base": 1.5e-05,
+   "frames_per_batch": 24000,
+   "max_samples": 48,
+   "checkpointing": true,
+   "consistency": 0.1,
+   "save_steps": [
+    1500
+   ]
+  }
+ },
+ "w_map": [
+  1.0
+ ],
+ "pick": {
+  "broken_abs": 0.05
+ },
+ "eval_overrides": {
+  "dsp_groups": "safe"
+ },
+ "sampling": {
+  "total_tol": 0.05,
+  "variants": [
+   {
+    "tag": "uncondmap_rescale0.7",
+    "uncond_map": true,
+    "rescale": 0.7,
+    "w_map": 0.0
+   },
+   {
+    "tag": "uncondmap_rescale0.7_wm1",
+    "uncond_map": true,
+    "rescale": 0.7,
+    "w_map": 1.0
+   },
+   {
+    "tag": "rescale0.7_wm1",
+    "uncond_map": false,
+    "rescale": 0.7,
+    "w_map": 1.0
+   }
+  ]
+ }
+}

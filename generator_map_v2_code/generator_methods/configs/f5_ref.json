@@ -1,0 +1,28 @@
+{
+ "report_name": "f5_ref_v1",
+ "what": "the F5 generator with reference clips (generator_f5_ref steps 1 and 2) next to generator_f5's no-reference arms; 100 eval_500 descriptions x 4, raw and with DSP",
+ "eval": {
+  "set": "eval_500",
+  "n": 100,
+  "k": 4,
+  "profile": "dev",
+  "claims": {
+   "converter": "cp",
+   "claims_config": "generator_claims/configs/parsers.json",
+   "ground_numbers": true
+  },
+  "dsp_groups": "all",
+  "caps": "default",
+  "cpu_workers": 150,
+  "with_dsp": true
+ },
+ "win_rule": {
+  "total_lo_above": 0.0,
+  "cer_increase_max": 0.01,
+  "broken_increase_max": 0.01
+ },
+ "methods": {
+  "f5": "generator_f5/configs/f5_v1.json",
+  "f5ref": "generator_f5_ref/configs/ref_v1.json"
+ }
+}

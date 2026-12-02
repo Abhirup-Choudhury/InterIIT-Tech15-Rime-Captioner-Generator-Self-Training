@@ -1,0 +1,20 @@
+{
+ "name": "r2_supb_job_smoke",
+ "job": "supb",
+ "what": "Test B: references in training",
+ "probe": {
+  "set": "val_400",
+  "n": 2,
+  "k": 2,
+  "profile": "nojudge"
+ },
+ "ctrl_config": "configs/smoke_ctrl_supb.json",
+ "probe_ckpts": [
+  "s10",
+  "final"
+ ],
+ "eval_overrides": {
+  "dsp_groups": "safe"
+ },
+ "smoke_force_pick": true
+}

@@ -1,0 +1,22 @@
+{
+ "name": "r2_growffn_job_smoke",
+ "job": "growffn",
+ "what": "Test C: Grow-FFN (G-Freeze) from SPRING_F5",
+ "probe": {
+  "set": "val_400",
+  "n": 2,
+  "k": 2,
+  "profile": "nojudge"
+ },
+ "f5_config": "configs/smoke_f5_growffn.json",
+ "ctrl_config": "configs/smoke_ctrl_growffn.json",
+ "grow_blocks": 2,
+ "probe_ckpts": [
+  "s10",
+  "final"
+ ],
+ "eval_overrides": {
+  "dsp_groups": "safe"
+ },
+ "smoke_force_pick": true
+}

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# GRPO training launcher. Examples:
+#   ./train --check                        self-test on both GPUs (~10 min)
+#   ./train --sample 10k --limit 256       train on 256 clips of sample_10k
+#   ./train --sample 20k --set rollout.G=4 --set train.lr=2e-5
+#   ./train --resume auto                  continue the last interrupted run
+#   ./train --help                         all options;   ./train --show-config   all hyperparameters
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+exec "$ROOT/.venv/bin/python" "$ROOT/scripts/rime_train.py" "$@"

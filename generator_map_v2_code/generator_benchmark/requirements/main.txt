@@ -1,0 +1,2 @@
+# extra packages for the models that run in the main environment (venv/): svara, indic-speak, qwen2.5-omni-3b
+snac

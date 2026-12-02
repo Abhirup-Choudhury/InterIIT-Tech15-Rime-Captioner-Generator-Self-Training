@@ -1,0 +1,1 @@
+maya3 @ git+https://github.com/MayaResearch/maya2-native

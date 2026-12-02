@@ -1,0 +1,329 @@
+{
+ "schema_version": "3.2",
+ "note": "Single source of truth. Values come from the label statistics of 93,927 GT clips (atom_labels.csv), not from any one description. Every list also accepts 'other' (+ note). filled_by: metadata | code (DSP tables) | converter. group = which converter call extracts it. v3.2 (2026-11-28): + atom emphasis (B_voice), + voice_quality value relaxed; both were forced into unmapped / other in the converter calibration (prompts_5: 7 emphasis claims, 5 'relaxed').",
+ "claim_fields": {
+  "atom": "atom name from this registry (required)",
+  "value": "one of the atom's values, or 'other' (required unless the atom is number-only)",
+  "number": "numeric value in the atom's fixed unit (only atoms with a unit)",
+  "start": "seconds or null (null = whole clip)",
+  "end": "seconds or null",
+  "polarity": "present | absent (absent = the description says it is NOT there)",
+  "level": "slight | clear | null",
+  "hedged": "true when the text marks uncertainty (seems, perhaps, possibly, likely, may, suggests); approximate numbers ('about 185 Hz') are NOT hedged",
+  "count": "integer, for repeated patterns (e.g. five groups, three pulses)",
+  "note": "short free text for detail the value cannot hold (kept, judge-only)",
+  "evidence": "verbatim quote from the description, max ~12 words (converter claims only)"
+ },
+ "atoms": {
+  "language": {
+   "axis": "speaker",
+   "filled_by": "metadata",
+   "group": "A2_speaker_channel",
+   "values": [
+    "hi",
+    "ta"
+   ]
+  },
+  "gender": {
+   "axis": "speaker",
+   "filled_by": "metadata",
+   "group": "A2_speaker_channel",
+   "values": [
+    "male",
+    "female"
+   ]
+  },
+  "age_group": {
+   "axis": "speaker",
+   "filled_by": "metadata",
+   "group": "A2_speaker_channel",
+   "values": [
+    "18-30",
+    "30-45",
+    "45-60",
+    "60+"
+   ]
+  },
+  "speech_mode": {
+   "axis": "speaker",
+   "filled_by": "metadata",
+   "group": "A2_speaker_channel",
+   "values": [
+    "read",
+    "spontaneous",
+    "conversation"
+   ]
+  },
+  "accent": {
+   "axis": "speaker",
+   "filled_by": "converter",
+   "group": "B_voice",
+   "values": [
+    "standard",
+    "regional"
+   ]
+  },
+  "voice_quality": {
+   "axis": "source",
+   "filled_by": "converter",
+   "group": "B_voice",
+   "values": [
+    "modal",
+    "breathy",
+    "creaky",
+    "tense",
+    "nasal",
+    "rough",
+    "relaxed"
+   ]
+  },
+  "timbre": {
+   "axis": "source",
+   "filled_by": "converter",
+   "group": "B_voice",
+   "values": [
+    "bright",
+    "dark",
+    "neutral"
+   ]
+  },
+  "loudness": {
+   "axis": "source",
+   "filled_by": "code",
+   "group": "A1_prosody",
+   "values": [
+    "quieter",
+    "louder",
+    "stable"
+   ],
+   "unit": "dB"
+  },
+  "onset": {
+   "axis": "morphology",
+   "filled_by": "code",
+   "group": "A1_prosody",
+   "values": [
+    "abrupt",
+    "soft"
+   ]
+  },
+  "articulation": {
+   "axis": "morphology",
+   "filled_by": "converter",
+   "group": "B_voice",
+   "values": [
+    "lengthened",
+    "cut_off"
+   ]
+  },
+  "emphasis": {
+   "axis": "morphology",
+   "filled_by": "converter",
+   "group": "B_voice",
+   "note": "stress on particular words; note = the stressed words; 'no emphasis' = polarity absent"
+  },
+  "median_f0": {
+   "axis": "pitch",
+   "filled_by": "code",
+   "group": "A1_prosody",
+   "unit": "Hz"
+  },
+  "pitch_range": {
+   "axis": "pitch",
+   "filled_by": "code",
+   "group": "A1_prosody",
+   "unit": "st"
+  },
+  "phrase_pitch": {
+   "axis": "pitch",
+   "filled_by": "code",
+   "group": "A1_prosody",
+   "values": [
+    "highest",
+    "lowest"
+   ],
+   "unit": "Hz"
+  },
+  "phrase_ending": {
+   "axis": "pitch",
+   "filled_by": "code",
+   "group": "A1_prosody",
+   "values": [
+    "rise",
+    "fall",
+    "level"
+   ],
+   "unit": "st"
+  },
+  "speaking_rate": {
+   "axis": "timing",
+   "filled_by": "code",
+   "group": "A1_prosody",
+   "values": [
+    "slow",
+    "average",
+    "fast"
+   ],
+   "unit": "syll_per_s"
+  },
+  "pause": {
+   "axis": "timing",
+   "filled_by": "code",
+   "group": "A1_prosody",
+   "unit": "ms"
+  },
+  "breath_group": {
+   "axis": "timing",
+   "filled_by": "code",
+   "group": "A1_prosody"
+  },
+  "event": {
+   "axis": "event",
+   "filled_by": "converter",
+   "group": "C_sounds",
+   "values": [
+    "breath",
+    "laugh",
+    "throat_or_cough",
+    "filled_pause",
+    "tone",
+    "any"
+   ]
+  },
+  "bandwidth": {
+   "axis": "channel",
+   "filled_by": "code",
+   "group": "A2_speaker_channel",
+   "values": [
+    "wideband",
+    "narrowband"
+   ],
+   "unit": "kHz"
+  },
+  "noise": {
+   "axis": "channel",
+   "filled_by": "code",
+   "group": "A2_speaker_channel",
+   "values": [
+    "digital_silence",
+    "well_below_voice",
+    "clearly_audible",
+    "close_to_voice"
+   ],
+   "unit": "dB"
+  },
+  "artifact": {
+   "axis": "channel",
+   "filled_by": "converter",
+   "group": "C_sounds",
+   "values": [
+    "codec",
+    "clipping",
+    "muffled",
+    "distortion"
+   ]
+  },
+  "reverb": {
+   "axis": "space",
+   "filled_by": "code",
+   "group": "A2_speaker_channel",
+   "values": [
+    "none",
+    "short",
+    "audible"
+   ],
+   "unit": "ms"
+  },
+  "room": {
+   "axis": "space",
+   "filled_by": "converter",
+   "group": "C_sounds",
+   "values": [
+    "small",
+    "large",
+    "outdoor"
+   ]
+  },
+  "background": {
+   "axis": "other_sounds",
+   "filled_by": "converter",
+   "group": "C_sounds",
+   "values": [
+    "hum",
+    "hiss",
+    "traffic",
+    "voices",
+    "music",
+    "noise"
+   ]
+  },
+  "reaction_to_noise": {
+   "axis": "coupling",
+   "filled_by": "converter",
+   "group": "C_sounds",
+   "values": [
+    "none",
+    "louder",
+    "slower",
+    "pauses"
+   ]
+  },
+  "addressee": {
+   "axis": "addressee",
+   "filled_by": "converter",
+   "group": "D_intent",
+   "values": [
+    "none",
+    "individual",
+    "group"
+   ]
+  },
+  "purpose": {
+   "axis": "subtext",
+   "filled_by": "converter",
+   "group": "D_intent",
+   "values": [
+    "corpus_reading",
+    "explaining",
+    "describing_narrating",
+    "asking_requesting",
+    "conversational",
+    "reflecting",
+    "reassuring"
+   ],
+   "provisional": "final list after clustering all 26k speech_purpose labels (Hindi + Tamil)"
+  },
+  "affect": {
+   "axis": "subtext",
+   "filled_by": "converter",
+   "group": "D_intent",
+   "values": [
+    "neutral",
+    "positive",
+    "negative"
+   ]
+  },
+  "change": {
+   "axis": "change",
+   "filled_by": "converter",
+   "group": "D_intent",
+   "values": [
+    "rate",
+    "loudness",
+    "pitch",
+    "voice_quality",
+    "emotion",
+    "intent"
+   ]
+  },
+  "unmapped": {
+   "axis": "any",
+   "filled_by": "converter",
+   "group": "all",
+   "values": [
+    "other"
+   ],
+   "rule": "use only when no atom fits; put the axis name in note and the text in evidence"
+  }
+ }
+}

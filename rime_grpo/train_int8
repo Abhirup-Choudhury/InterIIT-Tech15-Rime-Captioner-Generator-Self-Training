@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# EXPERIMENTAL: ./train with the Qwen backbone in LLM.int8 (bitsandbytes). Same flags as ./train.
+#   ./train_int8 --sample 10k --limit 64 --steps 4 --set train.grad_ckpt=every_2
+#   RIME_INT8_PUSH=cpu_bf16 ./train_int8 ...     (vLLM gets the original bf16 weights + LoRA instead of dequant(int8))
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+exec "$ROOT/.venv/bin/python" "$ROOT/scripts/rime_train_int8.py" "$@"

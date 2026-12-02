@@ -1,0 +1,27 @@
+{
+ "report_name": "r2_sweep_smoke",
+ "what": "No-training sampler sweep on the v2 breath-map model",
+ "eval": {
+  "set": "eval_500",
+  "n": 2,
+  "k": 2,
+  "profile": "nojudge",
+  "claims": {
+   "converter": "cp",
+   "claims_config": "generator_claims/configs/parsers.json",
+   "ground_numbers": true
+  },
+  "dsp_groups": "all",
+  "caps": "default",
+  "cpu_workers": 40,
+  "with_dsp": true
+ },
+ "win_rule": {
+  "total_lo_above": 0.0,
+  "cer_increase_max": 0.01,
+  "broken_increase_max": 0.01
+ },
+ "methods": {
+  "r2": "generator_ablations/configs/smoke_job_sweep.json"
+ }
+}

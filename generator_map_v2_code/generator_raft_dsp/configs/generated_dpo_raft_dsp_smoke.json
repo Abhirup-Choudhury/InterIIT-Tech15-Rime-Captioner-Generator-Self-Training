@@ -1,0 +1,50 @@
+{
+ "name": "raft_dsp_smoke_dpo",
+ "data": {
+  "name": "raft_dsp_smoke_pairs"
+ },
+ "codec_batch_seconds": 240,
+ "train": {
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.0,
+  "lr": 5e-05,
+  "warmup_frac": 0.05,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "epochs": 1,
+  "max_steps": 2,
+  "pairs_per_step": 2,
+  "max_frames_per_batch": 20000,
+  "beta": 0.1,
+  "nll_weight": 0.0,
+  "gradient_checkpointing": true,
+  "seed": 0,
+  "log_every": 1
+ },
+ "probe": {
+  "set": "val_400",
+  "n": 2,
+  "k": 2,
+  "profile": "dev",
+  "every_steps": 2,
+  "strengths": [
+   0.5
+  ],
+  "stop_broken_factor": 2.0,
+  "stop_broken_abs": 1.0,
+  "run_prefix": "raft_dsp_smoke_probe"
+ },
+ "eval": {
+  "set": "eval_500",
+  "n": 2,
+  "k": 2,
+  "profile": "dev",
+  "run_prefix": "raft_dsp_smoke_eval",
+  "arms": [
+   "A"
+  ],
+  "base_run_name": "ft_eval500_base_v2",
+  "ft_run_name": "raft_dsp_smoke_eval_C"
+ }
+}

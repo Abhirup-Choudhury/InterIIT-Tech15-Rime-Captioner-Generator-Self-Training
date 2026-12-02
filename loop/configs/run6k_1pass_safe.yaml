@@ -1,0 +1,14 @@
+# run6k_1pass with gentler captioner updates, after run alt6k drifted (stopped at half-step 17, 2026-12-01).
+# Cause not identified; weight sync verified correct. These move toward rime_grpo's stable run: warm-up of 12 captioner
+# steps, groups without spread still anchored by the KL term. The learning rate is a third of alt6k's. TF32 is now
+# limited to the generator for every config. The drift guard (default.yaml) stops the run early if it recurs.
+data:
+  limit: 6016
+run:
+  max_steps: 188
+captioner:
+  lr: 2.0e-5
+  warmup_steps: 12
+  skip_zero_spread: false
+ckpt:
+  keep_last: 4

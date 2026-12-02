@@ -1,0 +1,19 @@
+{
+ "name": "r2_supb_job",
+ "job": "supb",
+ "what": "Test B: references in training",
+ "probe": {
+  "set": "val_400",
+  "n": 30,
+  "k": 4,
+  "profile": "nojudge"
+ },
+ "ctrl_config": "configs/ctrl_supb.json",
+ "probe_ckpts": [
+  "s1000",
+  "final"
+ ],
+ "eval_overrides": {
+  "dsp_groups": "safe"
+ }
+}

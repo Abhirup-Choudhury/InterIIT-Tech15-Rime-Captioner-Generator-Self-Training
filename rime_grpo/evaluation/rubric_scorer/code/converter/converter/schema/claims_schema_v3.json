@@ -1,0 +1,2028 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Rime claims v3.1 (flat)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "claims"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "3.2"
+  },
+  "clip_id": {
+   "type": "string"
+  },
+  "claims": {
+   "type": "array",
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "language"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "hi",
+         "ta",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "gender"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "male",
+         "female",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "age_group"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "18-30",
+         "30-45",
+         "45-60",
+         "60+",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "speech_mode"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "read",
+         "spontaneous",
+         "conversation",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "accent"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "standard",
+         "regional",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "voice_quality"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "modal",
+         "breathy",
+         "creaky",
+         "tense",
+         "nasal",
+         "rough",
+         "relaxed",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "timbre"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "bright",
+         "dark",
+         "neutral",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom"
+      ],
+      "properties": {
+       "atom": {
+        "const": "loudness"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "quieter",
+         "louder",
+         "stable",
+         "other"
+        ]
+       },
+       "number": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "onset"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "abrupt",
+         "soft",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "articulation"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "lengthened",
+         "cut_off",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom"
+      ],
+      "properties": {
+       "atom": {
+        "const": "emphasis"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom"
+      ],
+      "properties": {
+       "atom": {
+        "const": "median_f0"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "number": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom"
+      ],
+      "properties": {
+       "atom": {
+        "const": "pitch_range"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "number": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom"
+      ],
+      "properties": {
+       "atom": {
+        "const": "phrase_pitch"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "highest",
+         "lowest",
+         "other"
+        ]
+       },
+       "number": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom"
+      ],
+      "properties": {
+       "atom": {
+        "const": "phrase_ending"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "rise",
+         "fall",
+         "level",
+         "other"
+        ]
+       },
+       "number": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom"
+      ],
+      "properties": {
+       "atom": {
+        "const": "speaking_rate"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "slow",
+         "average",
+         "fast",
+         "other"
+        ]
+       },
+       "number": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom"
+      ],
+      "properties": {
+       "atom": {
+        "const": "pause"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "number": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom"
+      ],
+      "properties": {
+       "atom": {
+        "const": "breath_group"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "event"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "breath",
+         "laugh",
+         "throat_or_cough",
+         "filled_pause",
+         "tone",
+         "any",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom"
+      ],
+      "properties": {
+       "atom": {
+        "const": "bandwidth"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "wideband",
+         "narrowband",
+         "other"
+        ]
+       },
+       "number": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom"
+      ],
+      "properties": {
+       "atom": {
+        "const": "noise"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "digital_silence",
+         "well_below_voice",
+         "clearly_audible",
+         "close_to_voice",
+         "other"
+        ]
+       },
+       "number": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "artifact"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "codec",
+         "clipping",
+         "muffled",
+         "distortion",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom"
+      ],
+      "properties": {
+       "atom": {
+        "const": "reverb"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "none",
+         "short",
+         "audible",
+         "other"
+        ]
+       },
+       "number": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "room"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "small",
+         "large",
+         "outdoor",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "background"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "hum",
+         "hiss",
+         "traffic",
+         "voices",
+         "music",
+         "noise",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "reaction_to_noise"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "none",
+         "louder",
+         "slower",
+         "pauses",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "addressee"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "none",
+         "individual",
+         "group",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "purpose"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "corpus_reading",
+         "explaining",
+         "describing_narrating",
+         "asking_requesting",
+         "conversational",
+         "reflecting",
+         "reassuring",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "affect"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "neutral",
+         "positive",
+         "negative",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "change"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "rate",
+         "loudness",
+         "pitch",
+         "voice_quality",
+         "emotion",
+         "intent",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "unmapped"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "other"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

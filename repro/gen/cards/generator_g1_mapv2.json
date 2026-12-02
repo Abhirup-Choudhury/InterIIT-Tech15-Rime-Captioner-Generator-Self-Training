@@ -1,0 +1,11 @@
+{
+ "name": "generator_g1_mapv2",
+ "team": "9786",
+ "round": "round 1, stage 1 (independent training)",
+ "role": "generator after round 1, stage 1 (independent training): an intermediate checkpoint of round 1, and the starting generator of round 1, stage 2 (the combined captioner-generator loop)",
+ "model": "map-v2: SPRING_F5 (F5-TTS v1 DiT, 336M) + description cross-attention on the frozen Flan-T5-large encoder of Indic Parler-TTS (+46M) + 19-channel control map through FiLM; Vocos 24 kHz",
+ "source": "generator_map_v2_code/generator_f5_ctrl/checkpoints/ctrl_v2/b/final (config ctrl_v2, stage b, step 2000), warm-started from map-v1",
+ "training": "round 1, stage 1 (independent): generator_map_v2_code run_f5_parser.sh (f5desc data -> durfit -> xattn -> full) then run_f5_ctrl.sh --v2 (maps -> pitchnet -> train a/b); data/train_25k (12.5k Hindi + 12.5k Tamil, 57.5 h, provided separately)",
+ "trained_by_us": "ema.pt (DiT + cross-attention + null token + map layers), duration.pt (DurNet)",
+ "system": "the generator system = this model + the DSP post-stage (repro/gen/dsp_stage.py, groups 'safe': onset, loudness, room, noise, channel), which edits only the claims a sample fails"
+}

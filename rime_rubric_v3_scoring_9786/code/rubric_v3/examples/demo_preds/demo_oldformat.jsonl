@@ -1,0 +1,1 @@
+{"model": "demo_oldformat", "clip_id": "demo_hi_01", "predictions": [{"item_type": "Source", "atomics": [{"label": "modal"}, {"label": "strain:relaxed"}]}, {"item_type": "Other sounds", "atomics": [{"label": "nothing_else"}]}, {"item_type": "Speaker", "atomics": [{"label": "female"}, {"label": "eastern_vowels"}]}]}

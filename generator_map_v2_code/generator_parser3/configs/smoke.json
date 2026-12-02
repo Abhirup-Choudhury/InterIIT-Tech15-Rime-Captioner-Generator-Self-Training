@@ -1,0 +1,50 @@
+{
+ "name": "p3_smoke",
+ "what": "smoke test of every parser v3 stage on tiny data",
+ "claims_config": "generator_claims/configs/parsers.json",
+ "converters": [
+  "cp",
+  "cp3"
+ ],
+ "dev": {
+  "n": 40,
+  "variants": [
+   "units"
+  ]
+ },
+ "heldout": {
+  "from": "../generator_parser_stress/runs/stress_v1",
+  "styles": [
+   "attribute",
+   "narrative",
+   "units",
+   "qualitative"
+  ],
+  "n_items": 3,
+  "n_test": 2
+ },
+ "testlike": {
+  "instruction": "Style: write it as a person would for a test set: free flowing prose in a natural order, the way the examples below are written (approximate wording such as 'about', facts grouped by what a listener notices, times given inline as 'from 0.0 to 1.4 s' or '0-1.4 s:' sections where the original has them). Keep every number, unit and time exactly as written, and keep every fact.",
+  "examples": [
+   "hi_002",
+   "ta_003"
+  ],
+  "paraphrase": {
+   "kind": "omni",
+   "path": "generator_eval/models/Qwen2.5-Omni-7B",
+   "batch_size": 4,
+   "max_new_tokens": 1500,
+   "max_ratio": 2.0,
+   "system": "You rewrite descriptions of speech recordings. A description says how one recording sounds: the speaker, the voice, pitch, pace, pauses, loudness, the room, background noise and the recording channel, often with times in seconds and numbers. Rewrite the description you are given as instructed below. Keep EVERY fact it states; do not add, drop or change any fact; keep quoted words as they are. Reply with the rewritten description only, with no preamble and no notes."
+  }
+ },
+ "endtoend": {
+  "n": 2,
+  "k": 2,
+  "dsp_groups": "all",
+  "caps": "default",
+  "cpu_workers": 8,
+  "profile": "smoke",
+  "reuse_cp_from": null
+ }
+}

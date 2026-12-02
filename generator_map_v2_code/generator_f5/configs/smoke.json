@@ -1,0 +1,94 @@
+{
+ "name": "f5_smoke",
+ "what": "smoke test of every generator_f5 stage on tiny data",
+ "base_weights": "model",
+ "refs": {
+  "sources": [
+   "indicvoices_r"
+  ],
+  "min_s": 3.0,
+  "max_s": 10.0,
+  "per_group": 12
+ },
+ "check": {
+  "identity_tol": 0.0001,
+  "sampler_tol": 0.002,
+  "oov_share_max": 0.001
+ },
+ "zeroshot": {
+  "arms": [
+   "noref",
+   "clone"
+  ],
+  "w": 2.0,
+  "nfe": 32
+ },
+ "gate0": {
+  "cer_increase_max": 0.0,
+  "broken_increase_max": 0.0
+ },
+ "phase1_if_gate_fails": true,
+ "data": {
+  "n": 64,
+  "max_s": 30.0
+ },
+ "duration": {
+  "steps": 50,
+  "lr": 0.002,
+  "seed": 0
+ },
+ "model": {
+  "mem_dim": 1024,
+  "heads": 8,
+  "dim_head": 64,
+  "checkpointing": true
+ },
+ "train": {
+  "seed": 0,
+  "p_drop_both": 0.2,
+  "p_drop_desc": 0.15,
+  "ema": 0.999,
+  "max_grad_norm": 1.0,
+  "weight_decay": 0.01,
+  "n_val": 8,
+  "eval_every": 4,
+  "log_every": 2,
+  "xattn": {
+   "steps": 6,
+   "warmup": 2,
+   "lr_new": 0.0003,
+   "frames_per_batch": 6000,
+   "max_samples": 8,
+   "save_steps": [],
+   "checkpointing": false
+  },
+  "full": {
+   "steps": 6,
+   "warmup": 2,
+   "lr_new": 0.0001,
+   "lr_base": 1.5e-05,
+   "frames_per_batch": 6000,
+   "max_samples": 8,
+   "save_steps": [
+    3
+   ],
+   "checkpointing": true
+  }
+ },
+ "probe": {
+  "set": "val_400",
+  "n": 2,
+  "k": 2,
+  "profile": "smoke"
+ },
+ "pick": {
+  "broken_abs": 0.05,
+  "w_desc": [
+   1.0
+  ]
+ },
+ "sample": {
+  "w": 2.0,
+  "nfe": 32
+ }
+}

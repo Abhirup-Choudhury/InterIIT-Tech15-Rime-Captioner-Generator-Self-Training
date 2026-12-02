@@ -1,0 +1,7 @@
+# 6,016 clips of sample_10k (188 batches of 32), one pass: 188 half-steps = 94 steps of A+B. A and B alternate over the
+# batches, so each model trains once on its own 3,008 clips. About 10.3 h with the held-out evaluations (every 20
+# half-steps = 10 steps of A+B, 11 evaluations).
+data:
+  limit: 6016
+run:
+  max_steps: 188

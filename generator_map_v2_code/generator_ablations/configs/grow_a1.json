@@ -1,0 +1,48 @@
+{
+ "name": "grow_a1",
+ "what": "Test A1: GROW-RL (arXiv 2608.03215) on the v2 breath-map model; rewards = measured DSP checks + soft pitch + voice spread, CER as a gate, dead-pause penalty; LoRA + cross-attention + map layers; no captioner",
+ "init_ckpt": "generator_f5_ctrl/checkpoints/ctrl_v2/b/final",
+ "f5_run": "f5_v1",
+ "sample": {
+  "w": 2.0,
+  "nfe": 16,
+  "uncond_map": true,
+  "rescale": 0.7
+ },
+ "grow": {
+  "updates": 240,
+  "prompts_per_update": 16,
+  "G": 8,
+  "max_s": 12.0,
+  "beta": 0.025,
+  "anchor_uncond": true,
+  "lora_r": 32,
+  "lora_alpha": 32,
+  "lr_lora": 2e-05,
+  "lr_new": 2e-06,
+  "train_xattn": true,
+  "train_map": true,
+  "max_grad_norm": 1.0,
+  "save_every": 20,
+  "seed": 0,
+  "weights": {
+   "dsp": 1.0,
+   "pitch": 1.0,
+   "div": 0.5
+  },
+  "div_gate": 0.75,
+  "dead_db": -55.0,
+  "dead_penalty": 1.0,
+  "cpu_workers": 96,
+  "oversample": "generator_ablations/runs/audit/oversample.json",
+  "warmup": 10
+ },
+ "stop": {
+  "warm": 5,
+  "window": 10,
+  "cer_up": 0.015,
+  "broken_up": 0.01,
+  "dead_up": 0.1,
+  "cos_up": 0.05
+ }
+}

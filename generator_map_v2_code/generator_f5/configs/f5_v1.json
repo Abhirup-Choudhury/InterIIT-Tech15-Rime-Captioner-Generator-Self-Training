@@ -1,0 +1,93 @@
+{
+ "name": "f5_v1",
+ "what": "SPRING_F5 zero-shot (phase 0), then Parler's Flan-T5 description through new cross-attention + a duration predictor (phase 1)",
+ "base_weights": "model",
+ "refs": {
+  "sources": [
+   "indicvoices_r"
+  ],
+  "min_s": 3.0,
+  "max_s": 10.0,
+  "per_group": 150
+ },
+ "check": {
+  "identity_tol": 0.0001,
+  "sampler_tol": 0.002,
+  "oov_share_max": 0.001
+ },
+ "zeroshot": {
+  "arms": [
+   "noref"
+  ],
+  "w": 2.0,
+  "nfe": 32
+ },
+ "gate0": {
+  "cer_increase_max": 0.0,
+  "broken_increase_max": 0.0
+ },
+ "phase1_if_gate_fails": false,
+ "data": {
+  "n": null,
+  "max_s": 30.0
+ },
+ "duration": {
+  "steps": 3000,
+  "lr": 0.002,
+  "seed": 0
+ },
+ "model": {
+  "mem_dim": 1024,
+  "heads": 8,
+  "dim_head": 64,
+  "checkpointing": true
+ },
+ "train": {
+  "seed": 0,
+  "p_drop_both": 0.2,
+  "p_drop_desc": 0.15,
+  "ema": 0.999,
+  "max_grad_norm": 1.0,
+  "weight_decay": 0.01,
+  "n_val": 256,
+  "eval_every": 500,
+  "log_every": 25,
+  "xattn": {
+   "steps": 1500,
+   "warmup": 150,
+   "lr_new": 0.0003,
+   "frames_per_batch": 24000,
+   "max_samples": 48,
+   "save_steps": [],
+   "checkpointing": false
+  },
+  "full": {
+   "steps": 3000,
+   "warmup": 300,
+   "lr_new": 0.0001,
+   "lr_base": 1.5e-05,
+   "frames_per_batch": 24000,
+   "max_samples": 48,
+   "save_steps": [
+    1500
+   ],
+   "checkpointing": true
+  }
+ },
+ "probe": {
+  "set": "val_400",
+  "n": 30,
+  "k": 4,
+  "profile": "dev"
+ },
+ "pick": {
+  "broken_abs": 0.05,
+  "w_desc": [
+   1.5
+  ]
+ },
+ "sample": {
+  "w": 2.0,
+  "nfe": 32
+ }
+}

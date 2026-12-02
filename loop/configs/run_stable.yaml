@@ -1,0 +1,17 @@
+# Phase-1 stabilisation of the captioner (PLAN M1-M3): reward-unit KL strength, global advantage scale,
+# update trust region, G=8 on 16 clips (same 128 captions per step), lower lr, longer warm-up.
+base: default.yaml
+captioner:
+  G: 8
+  clips_per_step: 16
+  lr: 2.0e-5
+  warmup_steps: 12
+  adv_sigma_ref: true
+  adv_std_floor: 0.06
+  adv_clip: 3.0
+  beta_raw: 0.02
+  update_rms_max: 1.0
+  skip_zero_spread: false
+generator:
+  descriptions_per_step: 16   # batches are shared by A and B: one size for both
+  G: 8

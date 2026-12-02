@@ -1,0 +1,12 @@
+{"checks": [
+  {"id": "001.speaker_gender", "answer": "yes", "why": "clearly a female voice"},
+  {"id": "002.speech_mode", "answer": "yes", "why": "unscripted, hesitant delivery"},
+  {"id": "003.speaker_age_range", "answer": "cannot_tell", "why": "age hard to judge"},
+  {"id": "004.voice_quality", "answer": "no", "why": "voice sounds bright, not dark"},
+  {"id": "034.no_other_events", "answer": "Yes ", "why": "nothing else audible"},
+  {"id": "035.individual_addressee", "answer": "maybe", "why": "unclear"},
+  {"id": "fixed.no_artefacts", "answer": "no", "why": "clean"},
+  {"id": "fixed.one_voice", "answer": "yes", "why": "same speaker"},
+  {"id": "fixed.natural_timing", "answer": "yes", "why": "natural pauses"},
+  {"id": "fixed.events_real", "answer": "cannot_tell", "why": "no events"}
+]}

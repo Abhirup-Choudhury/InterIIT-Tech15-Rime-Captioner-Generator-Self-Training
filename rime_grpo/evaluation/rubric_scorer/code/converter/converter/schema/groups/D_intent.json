@@ -1,0 +1,349 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Rime claims v3.1, converter call D_intent",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "claims"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "3.2"
+  },
+  "clip_id": {
+   "type": "string"
+  },
+  "claims": {
+   "type": "array",
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "addressee"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "none",
+         "individual",
+         "group",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "purpose"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "corpus_reading",
+         "explaining",
+         "describing_narrating",
+         "asking_requesting",
+         "conversational",
+         "reflecting",
+         "reassuring",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "affect"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "neutral",
+         "positive",
+         "negative",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "change"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "rate",
+         "loudness",
+         "pitch",
+         "voice_quality",
+         "emotion",
+         "intent",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "unmapped"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "other"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

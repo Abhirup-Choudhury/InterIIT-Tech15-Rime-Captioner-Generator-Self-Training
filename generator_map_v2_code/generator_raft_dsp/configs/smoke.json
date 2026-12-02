@@ -1,0 +1,55 @@
+{
+ "name": "raft_dsp_smoke",
+ "converter": "cp",
+ "dsp_groups": "safe",
+ "claims_config": "../generator_claims/configs/parsers.json",
+ "ground_numbers": true,
+ "source_data": "raft_quick",
+ "base_raft_config": "../generator_raft/configs/quick.json",
+ "arms": [
+  "A"
+ ],
+ "dpo": true,
+ "baselines": {
+  "base": "ft_eval500_base_v2/indic-parler-tts",
+  "A": "raft_quick_eval_A/indic-parler-tts-ft",
+  "C": "raft_quick_eval_C/indic-parler-tts-ft"
+ },
+ "caps": "default",
+ "n_prompts": 6,
+ "select_overrides": {
+  "dpo_min_gap": 0.0
+ },
+ "train_overrides": {
+  "max_steps": 2,
+  "clips_per_step": 8,
+  "log_every": 1,
+  "epochs": 1
+ },
+ "dpo_train_overrides": {
+  "max_steps": 2,
+  "pairs_per_step": 2,
+  "log_every": 1,
+  "epochs": 1
+ },
+ "probe": {
+  "set": "val_400",
+  "n": 2,
+  "k": 2,
+  "profile": "dev",
+  "every_steps": 2,
+  "strengths": [
+   0.5
+  ],
+  "stop_broken_factor": 2.0,
+  "stop_broken_abs": 1.0,
+  "base_raw_run": null
+ },
+ "eval": {
+  "set": "eval_500",
+  "n": 2,
+  "k": 2,
+  "profile": "dev"
+ },
+ "cpu_workers": 16
+}

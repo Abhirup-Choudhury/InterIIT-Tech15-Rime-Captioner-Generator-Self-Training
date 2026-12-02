@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Alternating captioner <-> generator RL loop (same style as rime_grpo/train). Examples:
+#   loop/train --check                   self-test on both GPUs (stop + resume, ~15 min)
+#   loop/train --hours 20                train with a 20 h budget
+#   loop/train --resume auto             continue the last interrupted run
+#   loop/train --help                    all options;   loop/train --show-config   all hyperparameters
+LOOP="$(cd "$(dirname "$0")" && pwd)"
+exec "$LOOP/../rime_grpo/.venv/bin/python" "$LOOP/launch.py" "$@"

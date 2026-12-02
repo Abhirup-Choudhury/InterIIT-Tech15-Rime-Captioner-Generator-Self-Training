@@ -1,0 +1,3 @@
+numpy>=1.24
+# Kaggle-only (judge / converter backends), already in the Kaggle image:
+# torch, transformers

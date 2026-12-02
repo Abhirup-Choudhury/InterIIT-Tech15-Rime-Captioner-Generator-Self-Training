@@ -1,0 +1,50 @@
+# secrets and machine-local settings
+.env
+**/.env
+repro/paths.env
+.claude/
+
+# environments and caches (repro/setup_envs.sh builds them)
+.venv/
+**/.venv/
+loop/.deps/
+generator_map_v2_code/generator_benchmark/envs/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# data and models linked in by repro/link_paths.py (provided separately / downloaded)
+/dataset_22k.sqlite
+/dataset_22k/
+/rime_grpo/dataset/features.sqlite
+/rime_grpo/dataset/pipeline.sqlite
+/rime_grpo/data/audio
+/rime_grpo/data/qa_anchors.zip
+/generator_map_v2_code/generator_f5/models/
+/generator_map_v2_code/generator_benchmark/models/
+/generator_map_v2_code/generator_eval/models/
+
+# run products (training, evaluation, outputs)
+/release/
+/reports/
+/runs/
+/out/
+/outputs/
+/rime_grpo/dataset_22k_sqlite.zip
+/rime_grpo/data/qa_full/
+
+# training checkpoints (provided separately)
+/generator_map_v2_code/generator_f5/checkpoints
+/generator_map_v2_code/generator_f5_ctrl/checkpoints
+/generator_map_v2_code/generator_ablations/checkpoints
+/loop/runs
+/generator_map_v2_code/generator_f5/data/
+/generator_map_v2_code/generator_f5_ctrl/data/
+/generator_map_v2_code/generator_f5_ctrl/runs/
+/repro/_work/
+/generator_map_v2_code/generator_eval/cache/
+/rime_grpo/evaluation/ground_truth/
+/rime_grpo/evaluation/results/*
+!/rime_grpo/evaluation/results/c1_vs_c2_n64_s2026/
+/rime_grpo/evaluation/results/c1_vs_c2_n64_s2026/*
+!/rime_grpo/evaluation/results/c1_vs_c2_n64_s2026/clips.txt

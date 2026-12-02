@@ -1,0 +1,29 @@
+# secrets
+.env
+
+# Python / tools
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/
+
+# large or generated folders, anchored to the project root (an unanchored "data" also hid rime_grpo/data/)
+/data/
+/dataset/*
+!/dataset/final_training_dataset/
+/dataset/final_training_dataset/*
+!/dataset/final_training_dataset/build_training_dataset.py
+/models/
+/runs/
+/logs/
+/results/*
+!/results/round1/
+/results/round1/*
+!/results/round1/zs_code/
+# /third_party/ (MOSS-Audio model code) is part of the submission: not ignored
+/transfer/
+
+# archives with data or weights
+/best.zip
+/results.zip

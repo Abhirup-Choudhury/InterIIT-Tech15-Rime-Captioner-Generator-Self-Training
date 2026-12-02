@@ -1,0 +1,34 @@
+{
+ "name": "generator_g2_combined",
+ "team": "9786",
+ "round": "round 1, stage 2 (combined RL) - the final round-1 generator",
+ "role": "generator after round 1, stage 2 (the combined captioner-generator RL loop): the final round-1 generator, the checkpoint the loop itself exported as its best generator",
+ "parent": "generator_g1_mapv2 (map-v2 ctrl_v2/b/final): the combined loop started from it",
+ "source": "loop/runs/alt6k_v2/best/generator (written by the loop at step 20 = after 10 generator updates and 10 captioner updates, alternating P1/P2)",
+ "source_run": "alt6k_v2",
+ "source_run_config": "loop/configs/run6k_1pass_safe.yaml (launched as: loop/train --config loop/configs/run6k_1pass_safe.yaml --run-name alt6k_v2)",
+ "source_checkpoint_step": 20,
+ "generator_updates": 10,
+ "captioner_updates": 10,
+ "training": "round 1, stage 2, combined loop (loop/): GROW-RL (advantage-weighted flow matching on the generator's own rollouts) with LoRA r32/alpha32 on the DiT + the cross-attention + map layers, merged into ema.pt; reward = DSP relevance 0.5 + captioner-heard facts 0.2 + voice spread 0.2, CER gate; alternating with captioner GRPO; training clips from rime_grpo/sample_10k.txt (loop/data/train.txt)",
+ "selection": {
+  "rule": "the loop's own best-generator export: the highest held-out generator score (DSP relevance, rubric v3 measured atoms, 64 held-out clips loop/data/test64.txt, 1 render per clip, NFE 16) among the evaluations of run alt6k_v2 (steps 0, 10, 20 of the alternating schedule, logged as step_AB)",
+  "scores_csv": "loop/runs/alt6k_v2/scores.csv",
+  "score": 0.3611,
+  "score_at_step_0": 0.3589,
+  "change_from_start": {
+   "delta": 0.0033,
+   "ci95": [
+    -0.0027,
+    0.0094
+   ],
+   "n": 64,
+   "significant": false
+  },
+  "cer": 0.0421,
+  "cer_at_step_0": 0.0412,
+  "note": "the gain over g1 is within noise on the loop's measure; a partial k=2 screen on 64 other clips (repro/_work/gen_eval/select64_k2) also put g1, this checkpoint and step 18 within noise of each other"
+ },
+ "why_this_run": "alt6k_v2 is the only combined run whose saved best generator is not the step-0 model (phased13h / phased13h_v2 exported step 0 as best)",
+ "system": "this model + the DSP post-stage (repro/gen/dsp_stage.py, groups 'safe')"
+}

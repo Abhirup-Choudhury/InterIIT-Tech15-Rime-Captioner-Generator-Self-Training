@@ -1,0 +1,15 @@
+# 2x RTX 6000 Ada 48 GB (the current box). Data parallel: one trainer process per GPU, each with its own PyTorch
+# copy of the captioner and its own in-process vLLM rollout engine (asleep while training). The examiner is the API.
+# Measured on one of these GPUs (16 clips, G=8): 46.2 GB while generating, 37.5 GB while training, of 47.4 usable.
+# The two GPUs sit on different NUMA nodes; each process is pinned to the cores of its GPU's node.
+# The trainer processes exchange gradients over a local socket on the CPU, not over NCCL: cross-GPU NCCL traffic
+# (examiner with tensor parallel 2) hung on this box and left GPU 1 in "GPU requires reset" (Xid 62).
+hw:
+  name: ada2x48
+  gpus: [0, 1]
+  cpu_affinity: ["0-31,64-95", "32-63,96-127"]
+vllm:
+  gpu_memory_utilization: 0.56     # 26.5 GB: weights 17 GB + KV cache
+  max_num_seqs: 128
+train:
+  grad_ckpt: all                   # no memory to spare on 48 GB

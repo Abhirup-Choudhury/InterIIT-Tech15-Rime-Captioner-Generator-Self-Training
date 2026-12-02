@@ -1,0 +1,14 @@
+# Timing test at full-run step sizes: 2 full steps (P1 P2 P1 P2) on 64 clips, no evaluation or checkpoints.
+data:
+  limit: 64
+run:
+  max_steps: 4
+  max_hours: 0
+eval:
+  every: 0
+  at_start: false
+ckpt:
+  every: 0
+log:
+  samples_every: 1
+  plots_every: 1

@@ -1,0 +1,16 @@
+{
+  "_comment": "One JSON object per line in a .jsonl file. Either `claims` (schema v3 flat claims) or only `description` (plain text, converted by the calibrated converter). Cleaned claims may omit defaults: polarity=present, hedged=false, nulls.",
+  "model": "captioner-name",
+  "clip_id": "hi_0001",
+  "status": "ok",
+  "description": "A woman in her thirties reading a prompt, median pitch about 210 Hz ... Nothing else happens.",
+  "claims": [
+    {"evidence": "A woman", "atom": "gender", "value": "female"},
+    {"evidence": "median pitch about 210 Hz", "atom": "median_f0", "number": 210.0},
+    {"evidence": "a 350 ms pause at the comma", "atom": "pause", "number": 350.0, "start": 2.7, "end": 3.05},
+    {"evidence": "modal with slight breathiness", "atom": "voice_quality", "value": "breathy", "level": "slight"},
+    {"evidence": "Nothing else happens", "atom": "event", "value": "any", "polarity": "absent"},
+    {"evidence": "a faint fan whoosh", "atom": "background", "value": "other", "note": "faint periodic fan whoosh"},
+    {"evidence": "perhaps reflective", "atom": "unmapped", "value": "other", "note": "subtext: reflective", "hedged": true}
+  ]
+}

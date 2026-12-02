@@ -1,0 +1,7 @@
+# About 3,000 clips of sample_10k: 3,008 = 94 batches of 32. A and B alternate over the batches, so one pass over the
+# data is 47 steps of A+B and each model sees half the clips; the next pass swaps them.
+# 376 half-steps = 188 steps of A+B = 4 passes: each model trains on every clip twice.
+data:
+  limit: 3008
+run:
+  max_steps: 376

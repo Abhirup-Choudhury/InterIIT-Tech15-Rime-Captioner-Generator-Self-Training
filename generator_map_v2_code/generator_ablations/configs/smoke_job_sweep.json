@@ -1,0 +1,23 @@
+{
+ "name": "r2_sweep_smoke",
+ "job": "sweep",
+ "what": "No-training sampler sweep on the v2 breath-map model",
+ "probe": {
+  "set": "val_400",
+  "n": 2,
+  "k": 2,
+  "profile": "nojudge"
+ },
+ "sweep": {
+  "gi_t_lo": [
+   0.25
+  ],
+  "gi_w_lo": 0.0,
+  "apg_eta": 0.0,
+  "cfgz_steps": 1,
+  "finalists": 1
+ },
+ "eval_overrides": {
+  "dsp_groups": "safe"
+ }
+}

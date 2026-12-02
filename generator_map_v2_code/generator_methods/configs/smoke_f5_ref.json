@@ -1,0 +1,27 @@
+{
+ "report_name": "f5_ref_smoke",
+ "what": "smoke test of every generator_f5_ref stage on tiny data",
+ "eval": {
+  "set": "eval_500",
+  "n": 2,
+  "k": 2,
+  "profile": "smoke",
+  "claims": {
+   "converter": "cp",
+   "claims_config": "generator_claims/configs/parsers.json",
+   "ground_numbers": true
+  },
+  "dsp_groups": "all",
+  "caps": "default",
+  "cpu_workers": 8,
+  "with_dsp": true
+ },
+ "win_rule": {
+  "total_lo_above": 0.0,
+  "cer_increase_max": 0.01,
+  "broken_increase_max": 0.01
+ },
+ "methods": {
+  "f5ref": "generator_f5_ref/configs/smoke.json"
+ }
+}

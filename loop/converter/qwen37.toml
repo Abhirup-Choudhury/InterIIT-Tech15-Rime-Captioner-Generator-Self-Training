@@ -1,0 +1,64 @@
+# loop calibration profile "qwen37" (copy of the benchmark converter config.toml with [model]/paths/limits changed)
+# benchmarking_converter defaults. Every value can be overridden by a CLI flag of the same meaning.
+# Relative paths are resolved against benchmarking_converter/.
+#
+# [model] and everything below it are COPIED UNCHANGED from updated_dataset/config.toml, the run that built the
+# ground-truth claims (dataset_22k.sqlite). Benchmark claims must come from the same converter, so every run checks
+# [model] + the prompt hash against converter/__init__.py FROZEN and stops if anything differs.
+
+[paths]
+out_dir = "out/loop_qwen37"              # relative to the converter folder (was a machine path)
+logs_dir = "out/loop_qwen37/logs"
+prompt = "v7"                    # converter/prompts/v7 (frozen, hash v7-c2129505)
+
+[input]
+max_words = 0
+                                 # before conversion (0 = no cut). Not part of the dataset run: the GT descriptions
+                                 # were converted whole.
+desc_field = ""                  # "" = the first of description / final_description / caption / free_text / summary / text
+
+[model]
+# The model is stamped on every result; results of another model in the same DB count as stale (exit 4 unless
+# --redo-stale / --accept-stale). Switched 2026-11-29 from qwen/qwen3.7-flash on Alibaba (shared pool rate-limited)
+# to DeepSeek V4 Flash on Baidu, as in the OpenRouter snippet the user pasted.
+model = "qwen/qwen3.7-flash"
+provider_only = ["alibaba"]
+provider_ignore = ["alibaba/us-east-1"]
+allow_fallbacks = false
+reasoning_enabled = false              # true = thinking mode as in the snippet: tested 2026-11-29, A1 calls spent 14k-16k
+                                       # reasoning tokens (70-80 s, $0.0023 each) and some returned no JSON at all
+max_tokens = 8192                      # plenty without reasoning (Qwen's longest A1 reply was 2.7k tokens)
+temperature = 0.0
+seed = 0
+cache_control = true
+keep_raw = true                        # store the model's reply text in groups.raw (~300 MB for 22k clips)
+
+# Previous setting (frozen calibration, prompts 1-7 were scored with it):
+# model = "qwen/qwen3.7-flash"; provider_only = ["alibaba"]; provider_ignore = ["alibaba/us-east-1"]
+# reasoning_enabled = false; max_tokens = 4096; seed = 0; cache_control = true
+
+[limits]
+workers = 64
+max_calls = 160
+ramp_start = 40
+ramp_step = 20
+ramp_every = 20
+hold_s = 60           # after a 429 / in-flight 402: halve the limit and hold this long before ramping again
+
+[timeouts]
+call_s = 180          # per request (SDK timeout; the socket is closed); reasoning replies take longer
+clip_s = 900          # backstop around one whole clip (5 calls incl. retries)
+
+[retry]
+max_attempts = 4      # per call; after that the clip is failed_retryable (--retry-failed re-queues it)
+empty_reply_wait_s = 20
+
+[breaker]
+window = 20           # last N clip outcomes ...
+skip_n = 10           # ... N identical non-retryable skip reasons -> stop (exit 2)
+retry_n = 15          # ... N retry failures -> stop (exit 2)
+
+[progress]
+line_s = 30           # progress line to stderr + log
+summary_s = 600       # JSON summary to the log file + run_log
+key_check_every = 1000  # re-read the OpenRouter key balance every N finished clips

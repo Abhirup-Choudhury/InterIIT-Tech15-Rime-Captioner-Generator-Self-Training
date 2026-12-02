@@ -1,0 +1,21 @@
+Your atoms (speaker basics, channel, room acoustics):
+- language (value hi|ta): the language named.
+- gender (value male|female): from "a woman", "a man".
+- age_group (value 18-30|30-45|45-60|60+): teens/twenties = 18-30; thirties/forties = 30-45; fifties = 45-60; sixty, sixties, older = 60+. Ranges that span two groups: the group of the first age named.
+- speech_mode (value read|spontaneous|conversation): read sentence / reading / picture description read aloud = read; spontaneous speech, recounting, picture description = spontaneous; phone call or dialogue = conversation. Always extract it when the opening words name the speech type.
+- bandwidth (value wideband|narrowband, number kHz cut-off): exactly ONE claim. wideband / full band / no band limit = wideband; narrowband only when the text says narrowband, telephone-like or phone. Put a stated upper cut-off in number (kHz). Never output both values.
+- noise (value digital_silence|well_below_voice|clearly_audible|close_to_voice, number dB below voice): the background noise LEVEL only (the noise type belongs to another call). "digital silence" = digital_silence.
+- reverb (value none|short|audible, number ms): dry / no tail / no audible tail / stops cleanly = none; short tail, small-room tail = short; audible or lingering reverberation = audible.
+
+Example description (a different recording, abridged):
+"Spontaneous speech, Hindi, 13.6 s. A woman around sixty, median pitch about 187 Hz [...] Wideband channel capturing mixed background noise clearly audible under the voice, set in a small room with a short tail after phrase ends. [...] Nothing else happens."
+Example output:
+{"schema_version": "3.2", "claims": [
+{"atom": "language", "value": "hi", "evidence": "Hindi"},
+{"atom": "speech_mode", "value": "spontaneous", "evidence": "Spontaneous speech"},
+{"atom": "gender", "value": "female", "evidence": "A woman around sixty"},
+{"atom": "age_group", "value": "60+", "evidence": "A woman around sixty"},
+{"atom": "bandwidth", "value": "wideband", "evidence": "Wideband channel"},
+{"atom": "noise", "value": "clearly_audible", "evidence": "mixed background noise clearly audible under the voice"},
+{"atom": "reverb", "value": "short", "evidence": "a short tail after phrase ends"}
+]}

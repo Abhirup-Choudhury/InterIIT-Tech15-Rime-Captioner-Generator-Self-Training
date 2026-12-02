@@ -1,0 +1,29 @@
+# Generator evaluator (generator_eval). Exact versions of the shared venv (../venv, Python 3.11) the code and tests ran with.
+# CPU machine:  pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# GPU machine:  see SETUP.md (CUDA builds of torch / torchaudio, onnxruntime-gpu instead of onnxruntime).
+
+# numbers, audio, tables
+numpy==2.4.6
+scipy==1.17.1
+soundfile==0.14.0
+praat-parselmouth==0.4.7        # pitch, HNR, jitter in describe_clip.analyse
+pyarrow==26.0.1                 # dataset parquet audio, results store tables
+pydantic==2.14.2
+
+# models
+transformers==5.22.1            # mHuBERT-147; IndicConformer's own code uses its config classes
+huggingface_hub==2.4.0          # scripts/fetch_models.py
+safetensors==0.8.0
+onnxruntime==1.20.1             # IndicConformer (GPU machine: onnxruntime-gpu==1.20.1 instead)
+onnx==1.20.1                    # listed by the IndicConformer model card
+speechbrain==1.1.2              # ECAPA-TDNN speaker embeddings
+HyperPyYAML==1.2.3              # speechbrain's model config reader
+sentencepiece==0.2.2
+scikit-learn==1.9.1             # dune/proxy model code (proxy_v1)
+jiwer==4.0.0                    # CER
+
+# LLM (OpenRouter through describe_clip, OpenAI SDK)
+openai==3.42.1
+
+# tests
+pytest==9.2.0

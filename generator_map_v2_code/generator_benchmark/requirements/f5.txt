@@ -1,0 +1,13 @@
+# generator_f5: SPRING_F5 (F5-TTS v1 Base) inference + description-conditioned fine-tuning.
+# The f5_tts package itself is NOT installed: it is imported from generator_f5/models/SPRING_F5 (its trainer stubbed out).
+x-transformers==2.17.10
+torchdiffeq==0.2.5
+vocos==0.1.0
+librosa>=0.10
+rjieba==0.2.1
+pypinyin>=0.51
+indic-numtowords==1.1.0
+transformers>=4.46
+sentencepiece
+safetensors
+pyyaml

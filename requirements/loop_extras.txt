@@ -1,0 +1,22 @@
+# Extra packages of the combined loop and the generator code, installed with --target loop/.deps --no-deps
+# into the main environment (see requirements.txt). Versions = what the runs used.
+einx==0.4.3
+ema_pytorch==0.8.3
+encodec==0.1.1
+frozendict==2.5.1
+hyperpyyaml==1.2.3
+indic_numtowords==1.1.0
+jiwer==4.0.0
+loguru==0.8.0
+onnxruntime-gpu==1.20.2
+pydub==0.25.1
+pypinyin==0.55.0
+rapidfuzz==3.14.6
+rjieba==0.2.2
+ruamel.yaml==0.18.17
+ruamel.yaml.clib==0.2.15
+speechbrain==1.1.2
+tomli==2.5.0
+torchdiffeq==0.2.5
+vocos==0.1.0
+x-transformers==2.17.10

@@ -1,0 +1,20 @@
+{
+ "name": "r2_grow_smoke",
+ "job": "grow",
+ "what": "Test A1: GROW-RL on the v2 breath-map model",
+ "probe": {
+  "set": "val_400",
+  "n": 2,
+  "k": 2,
+  "profile": "nojudge"
+ },
+ "grow_config": "configs/grow_a1.json",
+ "probe_every": 2,
+ "eval_overrides": {
+  "dsp_groups": "safe"
+ },
+ "grow_args": [
+  "--smoke"
+ ],
+ "smoke_force_pick": true
+}

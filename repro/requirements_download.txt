@@ -1,0 +1,7 @@
+# repro/download_models.py (Google Drive download of the released models), installed into rime_grpo/.venv by
+# repro/setup_envs.sh core. Its other dependencies (filelock, requests, tqdm, urllib3) are pinned in
+# rime_grpo/requirements.txt.
+gdown==6.5.2
+beautifulsoup4==4.15.0
+soupsieve==4.1.4
+pysocks==1.7.1

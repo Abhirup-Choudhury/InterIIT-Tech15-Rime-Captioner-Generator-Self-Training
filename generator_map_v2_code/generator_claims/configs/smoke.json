@@ -1,0 +1,37 @@
+{
+ "run": "parsers_smoke",
+ "items": {
+  "from": "stage_a",
+  "n": 2
+ },
+ "k": 2,
+ "max_words": null,
+ "ground_numbers": true,
+ "converters": {
+  "cp": {
+   "kind": "rules"
+  },
+  "c3": {
+   "kind": "causal",
+   "path": "models/Qwen2.5-3B-Instruct",
+   "hub_id": "Qwen/Qwen2.5-3B-Instruct",
+   "batch_size": 16,
+   "max_new_tokens": 3000
+  },
+  "c7": {
+   "kind": "omni",
+   "path": "../generator_eval/models/Qwen2.5-Omni-7B",
+   "batch_size": 8,
+   "max_new_tokens": 3000
+  }
+ },
+ "variants": [
+  "safe"
+ ],
+ "gold_variants": {
+  "safe": null
+ },
+ "caps": "default",
+ "cpu_workers": 8,
+ "profile": "dev"
+}

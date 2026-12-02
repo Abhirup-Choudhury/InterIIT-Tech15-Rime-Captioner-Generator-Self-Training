@@ -1,0 +1,399 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Rime claims v3.1, converter call B_voice",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "claims"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "3.2"
+  },
+  "clip_id": {
+   "type": "string"
+  },
+  "claims": {
+   "type": "array",
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "accent"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "standard",
+         "regional",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "voice_quality"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "modal",
+         "breathy",
+         "creaky",
+         "tense",
+         "nasal",
+         "rough",
+         "relaxed",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "timbre"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "bright",
+         "dark",
+         "neutral",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "articulation"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "lengthened",
+         "cut_off",
+         "other"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom"
+      ],
+      "properties": {
+       "atom": {
+        "const": "emphasis"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "atom",
+       "value"
+      ],
+      "properties": {
+       "atom": {
+        "const": "unmapped"
+       },
+       "start": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "end": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "polarity": {
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "level": {
+        "enum": [
+         "slight",
+         "clear",
+         null
+        ]
+       },
+       "hedged": {
+        "type": "boolean"
+       },
+       "count": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 160
+       },
+       "evidence": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "value": {
+        "enum": [
+         "other"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "run": "smoke",
+ "n_items": 2,
+ "k": 2,
+ "profile": "dev",
+ "cpu_workers": 4,
+ "listen_variant": "all",
+ "caps": {
+  "default": {"stretch": [0.8, 1.25], "pitch_shift_st": 4, "range_scale": [0.5, 2.0], "final_move_st": 4,
+              "gain_db": 12, "gate_s": 0.15, "valley_cuts": true},
+  "max": {"stretch": [0.6, 1.6], "pitch_shift_st": 8, "range_scale": [0.33, 3.0], "final_move_st": 7,
+          "gain_db": 20, "gate_s": 0.3, "valley_cuts": true}
+ },
+ "variants": {
+  "all": {"groups": "all"}
+ }
+}

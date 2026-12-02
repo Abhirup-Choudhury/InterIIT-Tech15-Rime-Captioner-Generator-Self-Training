@@ -1,0 +1,6 @@
+.env
+out/
+logs/
+*.sqlite-wal
+*.sqlite-shm
+__pycache__/

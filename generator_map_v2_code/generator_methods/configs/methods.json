@@ -1,0 +1,15 @@
+{
+ "report_name": "methods_v1",
+ "what": "round-1 training methods from the base model, 100 eval_500 descriptions x 4 samples, raw and with DSP",
+ "eval": {"set": "eval_500", "n": 100, "k": 4, "profile": "dev",
+          "claims": {"converter": "cp", "claims_config": "generator_claims/configs/parsers.json", "ground_numbers": true},
+          "dsp_groups": "all", "caps": "default", "cpu_workers": 150, "with_dsp": true},
+ "win_rule": {"total_lo_above": 0.0, "cer_increase_max": 0.01, "broken_increase_max": 0.01},
+ "methods": {
+  "parser": "generator_parser_stress/configs/stress_v1.json",
+  "cfg": "generator_cfg/configs/cfg_v1.json",
+  "spin": "generator_spin/configs/spin_v1.json",
+  "spind": "generator_spin_diffusion/configs/spind_v1.json",
+  "grpo": "generator_grpo/configs/grpo_v1.json"
+ }
+}

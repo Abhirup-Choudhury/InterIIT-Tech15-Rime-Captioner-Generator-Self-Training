@@ -1,0 +1,44 @@
+Your atoms (pitch, timing, onset, loudness):
+- median_f0 (number, Hz): ONLY the overall median/average pitch of the whole clip. A pitch given for one phrase or group is phrase_pitch, never median_f0.
+- pitch_range (number, semitones): the overall range (no time), plus one claim per phrase whose own range is given, with that phrase's start/end. A phrase's range is often worded as "internal range", "widens its range to 9.0 semitones", "variation", "pitch excursion", "spans 4.8 st" or "(~3.7 st variation)": each is a pitch_range claim. "an octave" = 12.
+- phrase_pitch (value highest|lowest|other, number Hz): one claim for EVERY pitch the text gives for a phrase, group or point, with its start/end. value highest/lowest only when the text says highest, peak, top, lowest, bottom; any other phrase pitch ("the second drops to roughly 234 Hz", "pitch about 110 Hz" in a group) = value other, note "phrase pitch". lowest = the lowest pitch the text names, highest = the highest. Overall pitch bounds of the whole clip given as a Hz range ("range 203–257 Hz", "(137–168 Hz)") = two claims, lowest and highest, with start/end null.
+- phrase_ending (value rise|fall|level, number semitones, negative for falls): pitch movement at the end of a phrase ("contour falls by one semitone at the end of the third phrase"). start/end = that phrase's span if the text gives it. "level", "flat", "no rise or fall" = value level with number null (not 0). Fall-rise or rise-fall: value other, note.
+- speaking_rate (value slow|average|fast, number syllables per second): the overall pace, plus one claim per phrase or stretch whose own pace is given, with its start/end. "slowing to 5.0" = value slow with number 5.0 for that span; "accelerates", "speeds up" = value fast for that span; pace words without a number: value only.
+- pause (number, ms): exactly one claim per pause, with its time ("a brief pause" and "230 ms" for the same gap are ONE claim). "no pauses of 200 ms or more" = polarity absent, no number.
+- breath_group (no value): one claim per breath group with start/end, ALWAYS, whenever spans are given ("One continuous stretch from 0.1–5.1 s" = start 0.1, end 5.1); plus one claim with count if the number of groups is stated.
+- onset (value abrupt|soft): how phrases start (an abrupt or soft beginning). A softer or quieter stretch is loudness, not onset. One claim per onset the text places in time ("abrupt at 7.68 s" = start=end=7.68). "soft except abrupt at 1.07 s" = soft (whole clip) + abrupt with start=end=1.07.
+- loudness (value quieter|louder|stable, number dB change): overall stability and phrases that are quieter/louder. number = the stated dB change, NEGATIVE for falls / quieter ("falls by about 12 dB" = -12), positive for rises / louder. "stable", "even", "steady", "constant", "no stretch is quieter", "no change in loudness between them" = value stable, number null. Only when the text says it: if the text only says that some phrases are quieter or louder, output only those claims and NO stable claim.
+- Phrases are counted in order: "the second phrase" = the second breath group's span.
+- hedged: almost every number in these descriptions comes with about, around, roughly, near, approximately or ~. These are approximations: hedged false. Only seems / perhaps / possibly / likely / may / might make a claim hedged.
+
+Example description:
+"Spontaneous speech, Hindi, 13.6 s. A woman around sixty, median pitch about 187 Hz with a range of roughly nine semitones, modal voice with slight breathiness and a dark resonance. Six breath groups (0.0–0.5 s, 1.1–1.7 s, 2.6–6.1 s, 7.0–9.8 s, 10.2–11.6 s, 12.2–13.5 s), separated by pauses of 580 ms at 0.5–1.1 s, 930 ms at 1.7–2.6 s, 910 ms at 6.1–7.0 s, 420 ms at 9.8–10.2 s, and 620 ms at 11.6–12.2 s. The pace averages about 6.0 syllables a second, slowing to 5.0 in the fourth group before recovering slightly. Onsets are soft except for abrupt starts at 1.07 s and 12.18 s. Pitch peaks at 210 Hz during the third group (2.6–6.1 s) and bottoms out at 170 Hz in the first; contours fall by about one semitone at the end of the third phrase and four semitones at the end of the fourth, remaining level elsewhere. The second and fourth phrases are quieter than the rest. Wideband channel capturing mixed background noise clearly audible under the voice, set in a small room with a short tail after phrase ends. She recounts past living arrangements involving caves ("gufa"), addressing a listener reflectively. Nothing else happens."
+Example output:
+{"schema_version": "3.2", "claims": [
+{"atom": "median_f0", "number": 187, "evidence": "median pitch about 187 Hz"},
+{"atom": "pitch_range", "number": 9, "evidence": "a range of roughly nine semitones"},
+{"atom": "breath_group", "count": 6, "evidence": "Six breath groups"},
+{"atom": "breath_group", "start": 0.0, "end": 0.5, "evidence": "0.0–0.5 s"},
+{"atom": "breath_group", "start": 1.1, "end": 1.7, "evidence": "1.1–1.7 s"},
+{"atom": "breath_group", "start": 2.6, "end": 6.1, "evidence": "2.6–6.1 s"},
+{"atom": "breath_group", "start": 7.0, "end": 9.8, "evidence": "7.0–9.8 s"},
+{"atom": "breath_group", "start": 10.2, "end": 11.6, "evidence": "10.2–11.6 s"},
+{"atom": "breath_group", "start": 12.2, "end": 13.5, "evidence": "12.2–13.5 s"},
+{"atom": "pause", "number": 580, "start": 0.5, "end": 1.1, "evidence": "580 ms at 0.5–1.1 s"},
+{"atom": "pause", "number": 930, "start": 1.7, "end": 2.6, "evidence": "930 ms at 1.7–2.6 s"},
+{"atom": "pause", "number": 910, "start": 6.1, "end": 7.0, "evidence": "910 ms at 6.1–7.0 s"},
+{"atom": "pause", "number": 420, "start": 9.8, "end": 10.2, "evidence": "420 ms at 9.8–10.2 s"},
+{"atom": "pause", "number": 620, "start": 11.6, "end": 12.2, "evidence": "620 ms at 11.6–12.2 s"},
+{"atom": "speaking_rate", "value": "average", "number": 6.0, "evidence": "The pace averages about 6.0 syllables a second"},
+{"atom": "speaking_rate", "value": "slow", "number": 5.0, "start": 7.0, "end": 9.8, "evidence": "slowing to 5.0 in the fourth group"},
+{"atom": "onset", "value": "soft", "evidence": "Onsets are soft"},
+{"atom": "onset", "value": "abrupt", "start": 1.07, "end": 1.07, "evidence": "abrupt starts at 1.07 s"},
+{"atom": "onset", "value": "abrupt", "start": 12.18, "end": 12.18, "evidence": "abrupt starts at 1.07 s and 12.18 s"},
+{"atom": "phrase_pitch", "value": "highest", "number": 210, "start": 2.6, "end": 6.1, "evidence": "Pitch peaks at 210 Hz during the third group"},
+{"atom": "phrase_pitch", "value": "lowest", "number": 170, "start": 0.0, "end": 0.5, "evidence": "bottoms out at 170 Hz in the first"},
+{"atom": "phrase_ending", "value": "fall", "number": -1, "start": 2.6, "end": 6.1, "evidence": "fall by about one semitone at the end of the third phrase"},
+{"atom": "phrase_ending", "value": "fall", "number": -4, "start": 7.0, "end": 9.8, "evidence": "four semitones at the end of the fourth"},
+{"atom": "phrase_ending", "value": "level", "note": "all other phrases", "evidence": "remaining level elsewhere"},
+{"atom": "loudness", "value": "quieter", "start": 1.1, "end": 1.7, "evidence": "The second and fourth phrases are quieter than the rest"},
+{"atom": "loudness", "value": "quieter", "start": 7.0, "end": 9.8, "evidence": "The second and fourth phrases are quieter than the rest"}
+]}

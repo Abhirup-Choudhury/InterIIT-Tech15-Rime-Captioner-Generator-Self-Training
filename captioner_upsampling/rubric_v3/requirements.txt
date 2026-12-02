@@ -1,0 +1,3 @@
+numpy>=1.24
+# optional (model judge / local converter backend):
+# torch, transformers

@@ -1,0 +1,24 @@
+# 13-hour phased run (PLAN phases 1-3, minus targeted-data synthesis): blocks instead of per-step alternation, so each
+# model trains against a FIXED partner for a block (two-time-scale), with the PLAN's captioner and generator fixes on.
+# One cycle = 12 captioner steps (generator frozen) + 9 generator steps (captioner frozen) ~ 1.2 h; ~10 cycles.
+# The first two captioner blocks (24 updates) are the stability gate: the earlier runs drifted at the 7th / 17th update.
+base: run_stable.yaml
+run:
+  pattern: [P1, P1, P1, P1, P1, P1, P1, P1, P1, P1, P1, P1, P2, P2, P2, P2, P2, P2, P2, P2, P2]
+  max_hours: 13.0
+  stop_margin_min: 15.0
+data:
+  swap_each_pass: false
+eval:
+  every: 21            # one evaluation per cycle, after its generator block
+captioner:
+  rollback_max: 3
+generator:
+  weighting: softmax
+  tau: 0.5
+  crn: true
+  epochs: 4
+  div_relative: true
+  z_floor: 0.02
+ckpt:
+  keep_last: 3

@@ -1,0 +1,12 @@
+# 2x RTX 6000 Ada 48 GB on a RunPod pod: ./train --hw runpod_ada2x48 ...
+# Same memory settings as ada2x48 (measured on the local box with the same cards); not yet run on a pod.
+# No CPU pinning: a pod's cores and NUMA layout differ from the local box's.
+hw:
+  name: runpod_ada2x48
+  gpus: [0, 1]
+  cpu_affinity: []
+vllm:
+  gpu_memory_utilization: 0.56     # 26.5 GB: weights 17 GB + KV cache
+  max_num_seqs: 128
+train:
+  grad_ckpt: all                   # no memory to spare on 48 GB (every_2 runs out of memory, also with int8)

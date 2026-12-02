@@ -1,0 +1,28 @@
+{
+ "report_name": "f5_parser_v1",
+ "what": "rule parser v3 (cp3) vs v2, and the SPRING_F5 flow-matching generator (zero-shot, then description-conditioned); 100 eval_500 descriptions x 4, raw and with DSP",
+ "eval": {
+  "set": "eval_500",
+  "n": 100,
+  "k": 4,
+  "profile": "dev",
+  "claims": {
+   "converter": "cp",
+   "claims_config": "generator_claims/configs/parsers.json",
+   "ground_numbers": true
+  },
+  "dsp_groups": "all",
+  "caps": "default",
+  "cpu_workers": 150,
+  "with_dsp": true
+ },
+ "win_rule": {
+  "total_lo_above": 0.0,
+  "cer_increase_max": 0.01,
+  "broken_increase_max": 0.01
+ },
+ "methods": {
+  "parser3": "generator_parser3/configs/p3_v1.json",
+  "f5": "generator_f5/configs/f5_v1.json"
+ }
+}

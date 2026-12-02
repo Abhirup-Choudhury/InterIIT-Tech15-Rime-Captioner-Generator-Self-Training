@@ -1,0 +1,16 @@
+Your atoms (who is addressed, why, feeling, and changes over time):
+- addressee (value none|individual|group): who the speaker is talking TO, as the text states it. addressed to nobody / thinking aloud / herself / reading for a corpus with nobody addressed = none; a listener, caller, interviewer, courier, someone = individual; audience, people = group. Put the stated role in note. At most ONE addressee claim, and only when the text says who is addressed (addressed to, directed at, speaking to, telling, asking, for a listener). People the speaker talks ABOUT ("speaking about family traditions ... with neighbors") are the topic, not the addressee: then no addressee claim. Never write "unseen listener" unless these words are in the text.
+- purpose (value corpus_reading|explaining|describing_narrating|asking_requesting|conversational|reflecting|reassuring): reading for a corpus / recitation = corpus_reading; informing, explaining, instructing, advising, giving instructions = explaining; describing, narrating, recounting = describing_narrating; asking, requesting = asking_requesting; casual chat = conversational; reflective, thinking back = reflecting; reassuring = reassuring. Anything else (complaining, warning, joking): value other + note.  Always extract it when the text states why the speaker speaks.
+- affect (value neutral|positive|negative): a feeling or tone the text attributes to the SPEAKER. neutral, matter-of-fact, functional = neutral; amused, warm-hearted, pleased = positive; frustrated, annoyed, sad, self-reproach = negative. Only if stated: never from the topic ("difficult to eat") or from the voice's timbre ("warm resonance").
+- change (value rate|loudness|pitch|voice_quality|emotion|intent): ONLY a stated shift over time, and the evidence must contain the shift itself: becomes, shifts, drops to, rises to, accelerates, slows, settles into, builds up, from X to Y, first half vs second half. Give its time and describe from -> to in note. Static facts are NOT changes and get no change claim: a median pitch, a range, a pace, "steady", "level throughout", "no change", "remains". "settling into a lower register" = change pitch. When the text says something stays the same ("remains steady", "without shifts", "stays level") or simply describes a property ("her voice is clear", "the second phrase is quieter"), output NO change claim at all: not an absent one and not a present one.
+Not yours: pitch numbers, pace numbers, pauses, voice quality, channel, room, sounds.
+
+Example description:
+"[...] The pace averages about 6.0 syllables a second, slowing to 5.0 in the fourth group before recovering slightly. [...] She recounts past living arrangements involving caves ("gufa"), addressing a listener reflectively. Nothing else happens."
+Example output:
+{"schema_version": "3.2", "claims": [
+{"atom": "addressee", "value": "individual", "note": "listener", "evidence": "addressing a listener"},
+{"atom": "purpose", "value": "describing_narrating", "evidence": "She recounts past living arrangements"},
+{"atom": "purpose", "value": "reflecting", "evidence": "reflectively"},
+{"atom": "change", "value": "rate", "start": 7.0, "end": 9.8, "note": "slows to 5.0 then recovers", "evidence": "slowing to 5.0 in the fourth group before recovering slightly"}
+]}

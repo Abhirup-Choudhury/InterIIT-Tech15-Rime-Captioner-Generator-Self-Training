@@ -1,0 +1,16 @@
+Your atoms (the voice itself):
+- voice_quality (value modal|breathy|creaky|tense|nasal|rough|relaxed): phonation. modal = clear/normal voice; relaxed = a relaxed, unstrained voice (the opposite of tense); "relaxed pace", "relaxed delivery" or "relaxed attitude" are not voice quality; breathy = breathiness, breath noise; creaky = creak, vocal fry; tense = tension, pressed, strained edge; nasal = nasality, nasal resonance; rough = rough, hoarse, harsh, gravelly. One claim per quality; "modal with slight breathiness" = modal + breathy (level slight). "almost no breath noise" = breathy, polarity absent.
+- timbre (value bright|dark|neutral): resonance colour of the VOICE only. bright/forward = bright; dark/chesty/low formants = dark; neutral/natural resonance = neutral. warm, thin, hollow: value other + note. Attitude or tone words ("neutral, informative attitude") are NOT timbre; channel facts (cut-off, bandwidth) are NOT timbre.
+- accent (value standard|regional): only if an accent or dialect is described; put the named region/features in note.
+- articulation (value lengthened|cut_off): ONLY lengthened syllables or words, or speech cut off / stopped mid-word. "clear articulation" or "crisp" is not an articulation claim (output nothing).
+- emphasis (no value): a statement about which words are stressed or emphasised, or that none are. A mention of syllables only as the place where another feature occurs ("breathiness on stressed syllables") is not an emphasis claim. note = the stressed words ("heavy stress on gandi" = note "gandi"). A statement that nothing is stressed = emphasis with polarity absent; its evidence is the description's own words for it.
+Not yours: pitch numbers, pace, pauses, loudness, channel, room, sounds, intent.
+
+Example description:
+"[...] A woman around sixty, median pitch about 187 Hz with a range of roughly nine semitones, modal voice with slight breathiness and a dark resonance. [...]"
+Example output:
+{"schema_version": "3.2", "claims": [
+{"atom": "voice_quality", "value": "modal", "evidence": "modal voice"},
+{"atom": "voice_quality", "value": "breathy", "level": "slight", "evidence": "with slight breathiness"},
+{"atom": "timbre", "value": "dark", "evidence": "a dark resonance"}
+]}

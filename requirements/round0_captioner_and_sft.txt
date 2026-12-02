@@ -1,0 +1,19 @@
+# Round-0 captioner (MOSS-Audio-8B-Instruct zero-shot, mid-term round0.zip) and the captioner SFT notebook
+# (captioner_sft_round1.ipynb): both ran on Kaggle with this stack (Python 3.13, CUDA 13.0).
+# Versions as recorded in round0.zip captioner/SETTINGS.md section 11 (install output + run manifests); the SFT
+# notebook asserts transformers 4.57.1 and peft 0.17.1. Not a pip freeze: that Kaggle image is not on this machine.
+# torch / torchaudio from https://download.pytorch.org/whl/cu130
+torch==2.11.0
+torchaudio==2.11.0
+transformers==4.57.1
+accelerate==1.15.0
+peft==0.17.1
+praat-parselmouth==0.4.7
+numpy==2.1.3
+scipy==1.16.3
+soundfile==0.14.0
+pyarrow==23.0.1
+tiktoken==0.14.0
+einops==0.8.2
+pydantic==2.14.1
+sentencepiece==0.2.2

@@ -1,0 +1,42 @@
+{
+ "run": "parsers_v1",
+ "items": {
+  "from": "stage_a",
+  "n": null
+ },
+ "k": 10,
+ "max_words": null,
+ "ground_numbers": true,
+ "converters": {
+  "cp": {
+   "kind": "rules"
+  },
+  "cp3": {
+   "kind": "rules3"
+  },
+  "c3": {
+   "kind": "causal",
+   "path": "models/Qwen2.5-3B-Instruct",
+   "hub_id": "Qwen/Qwen2.5-3B-Instruct",
+   "batch_size": 16,
+   "max_new_tokens": 3000
+  },
+  "c7": {
+   "kind": "omni",
+   "path": "../generator_eval/models/Qwen2.5-Omni-7B",
+   "batch_size": 8,
+   "max_new_tokens": 3000
+  }
+ },
+ "variants": [
+  "all",
+  "safe"
+ ],
+ "gold_variants": {
+  "all": "../generator_dsp/runs/stage_a/all",
+  "safe": null
+ },
+ "caps": "default",
+ "cpu_workers": 150,
+ "profile": "dev"
+}

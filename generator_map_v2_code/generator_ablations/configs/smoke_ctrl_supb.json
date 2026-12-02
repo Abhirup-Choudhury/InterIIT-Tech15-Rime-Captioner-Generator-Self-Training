@@ -1,0 +1,112 @@
+{
+ "name": "r2_supb_smoke",
+ "what": "generator_ablations test B: v2 + a same-speaker clip as F5's audio prompt in training (r2.refbatch), pitch loss from t>=0.35 weighted t^2, range/move x2, rising/wide clips x3",
+ "f5_run": "f5_v1",
+ "f5_ckpt": "generator_f5/checkpoints/f5_v1/full/s1500",
+ "f5_ckpt_tag": "full/s1500",
+ "f5_probe_dir": "probe_full_s1500",
+ "f5_eval_dir": "eval_desc_pick",
+ "probe": {
+  "set": "val_400",
+  "n": 30,
+  "k": 4,
+  "profile": "dev"
+ },
+ "sample": {
+  "w": 2.0,
+  "nfe": 32,
+  "uncond_map": true,
+  "rescale": 0.7
+ },
+ "check": {
+  "identity_tol": 1e-06,
+  "vram": {
+   "frames_per_batch": 24000,
+   "frames": 1500,
+   "max_gb": 30
+  }
+ },
+ "maps": {
+  "version": 2,
+  "n": null,
+  "workers": 64
+ },
+ "pitchnet": {
+  "steps": 3000,
+  "batch": 32,
+  "frames": 800,
+  "lr": 0.001,
+  "t_min": 0.6,
+  "n_val": 200
+ },
+ "consistency": {
+  "t_min": 0.35,
+  "pause_db": 25,
+  "speech_db": 35,
+  "loud_db": 3,
+  "pause_floor_db": 55,
+  "weights": {
+   "pause": 1.0,
+   "speech": 0.3,
+   "loudness": 1.0,
+   "pitch": 0.5,
+   "range": 2.0,
+   "move": 2.0,
+   "pause_floor": 1.0,
+   "breath": 1.0
+  },
+  "t_weight": "t2"
+ },
+ "train": {
+  "seed": 0,
+  "p_drop_both": 0.2,
+  "p_drop_desc": 0.15,
+  "p_drop_map": 0.2,
+  "p_drop_group": 0.15,
+  "ema": 0.999,
+  "max_grad_norm": 1.0,
+  "weight_decay": 0.01,
+  "n_val": 8,
+  "eval_every": 10,
+  "log_every": 25,
+  "b": {
+   "steps": 20,
+   "warmup": 5,
+   "lr_new": 0.0001,
+   "lr_base": 1.5e-05,
+   "frames_per_batch": 16000,
+   "max_samples": 40,
+   "checkpointing": true,
+   "consistency": 0.2,
+   "save_steps": [
+    10
+   ]
+  },
+  "p_keep_map_uncond": 0.5,
+  "init_ctrl": "generator_f5_ctrl/checkpoints/ctrl_v2/b/final",
+  "oversample": "generator_ablations/runs/audit/oversample.json"
+ },
+ "pick": {
+  "broken_abs": 0.05
+ },
+ "eval_overrides": {
+  "dsp_groups": "safe"
+ },
+ "pitchnet_from": "ctrl_v1",
+ "w_map": [],
+ "compare_evals": {
+  "v1 map model": {
+   "raw": "generator_f5_ctrl/runs/ctrl_v1/eval_ctrl_pick/f5-ctrl",
+   "dsp": "generator_f5_ctrl/runs/ctrl_v1/eval_ctrl_pick/dsp"
+  },
+  "v1 map model, sampling fix": {
+   "raw": "generator_f5_ctrl/runs/ctrl_v1/eval_ctrl_sampling/f5-ctrl",
+   "dsp": "generator_f5_ctrl/runs/ctrl_v1/eval_ctrl_sampling/dsp"
+  }
+ },
+ "refs_train": {
+  "pairs": "generator_ablations/data/pairs.json",
+  "p_drop_ref": 0.2,
+  "seed": 0
+ }
+}

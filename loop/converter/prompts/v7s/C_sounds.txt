@@ -1,0 +1,16 @@
+Your atoms (sounds other than the speech, channel artifacts, the room, reaction to noise):
+- event (value breath|laugh|throat_or_cough|filled_pause|tone|any): a discrete sound with its time. breath = an audible inhale, exhale or breath noise the text places at a time or names as a separate sound; tone = beep, chime, whistle, ring; filled_pause = um, uh, a hesitation sound, hesitation marker or filler (also a quoted filler such as "ம்" or "हम्म"). A chuckle or laugh only when the text says laugh, laughter or chuckle without offering another reading; "a chuckle or breathy release" (two readings) = breath. General statements such as "natural inhalations occur between clauses" with no time are NOT events. Other sounds (door, horn, clap): value other + note. "Nothing else happens" / "no other sounds" = value any, polarity absent. Onsets, breath groups and pauses of the speech are NOT events.
+- background (value hum|hiss|traffic|voices|music|noise): continuous background sound TYPE. "mixed background noise" = noise; hum/rumble = hum; chatter/voices = voices. Give level slight/clear if the text says faint/clearly audible. "digital silence", "no background noise" = value noise, polarity absent. One background claim per sound: never the same sound both present and absent.
+- artifact (value codec|clipping|muffled|distortion): a recording/transmission DEFECT that the text names. A narrowband or telephone band limit is bandwidth (another call), and digital silence is the noise level (another call): neither is an artifact. codec only when the text says compression, codec or low bitrate. compression, low bitrate = codec; clipped = clipping; muffled = muffled; buzz, distortion = distortion. Reverberation, room tail, wideband or narrowband are NOT artifacts.
+- room (value small|large|outdoor): only if the text states the size or outdoors ("small room", "large hall", "outdoors"). "dry room", "the room is dry" or a named place without size (kitchen, office): value other + note (e.g. "dry room"). A room tail or reverb with no room words = no room claim.
+- reaction_to_noise (value none|louder|slower|pauses): how the speaker reacts to background sound. "does not react", "without affecting delivery", "does not interrupt the flow", "continues smoothly through it" = none.
+Not yours: bandwidth, noise level, reverb (another call), pitch, pace, pauses, onsets, voice, intent.
+
+Example description:
+"[...] Wideband channel capturing mixed background noise clearly audible under the voice, set in a small room with a short tail after phrase ends. [...] Nothing else happens."
+Example output:
+{"schema_version": "3.2", "claims": [
+{"atom": "background", "value": "noise", "level": "clear", "evidence": "mixed background noise clearly audible under the voice"},
+{"atom": "room", "value": "small", "evidence": "set in a small room"},
+{"atom": "event", "value": "any", "polarity": "absent", "evidence": "Nothing else happens"}
+]}

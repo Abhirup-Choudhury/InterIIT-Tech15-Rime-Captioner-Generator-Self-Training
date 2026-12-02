@@ -1,0 +1,104 @@
+# Every hyperparameter of the GRPO trainer, with its default. This file is also the schema: a key that is not here
+# is rejected (catches typos). Ways to change a value, later ones win:
+#   1. a hardware profile            ./train --hw runpod_ada2x48        (configs/hw/<name>.yaml, same keys)
+#   2. an experiment file            ./train --config configs/train/my_run.yaml   (only the keys you change)
+#   3. launcher flags                ./train --sample 10k --limit 256 --examiner api
+#   4. single values                 ./train --set rollout.G=4 --set train.lr=2e-5
+# The resolved config of a run is saved as runs/<run>/config.resolved.yaml.
+
+run_name: ""                      # "" = grpo_<sample>_<limit>_<date-time>
+seed: 1234
+model: models/moss_round1         # round-1 SFT captioner (merged); start point, and the reference policy for the KL
+
+data:
+  sample: 10k                     # 10k -> sample_10k.txt, 20k -> sample_20k.txt
+  limit: 0                        # train on the first N usable clips after a seeded shuffle; 0 = all
+  qa_zip: qa_anchors.zip          # question bank + anchors (sqlite inside). Clips without a QA entry are skipped
+  exclude_round1_dev: true        # keep the round-1 dev clips out of training (they are the evaluation set)
+  require_anchors: false          # true = also skip clips that have questions but no anchors
+
+rollout:
+  G: 8                            # rollouts per clip
+  temperature: 0.8
+  top_p: 0.95
+  top_k: 50
+  max_new_tokens: 1024            # captions are ~470 tokens, max seen 890
+
+train:
+  clips_per_step: 16              # global batch: clips per optimizer step, split evenly over the GPUs
+  epochs: 1
+  max_steps: 0                    # 0 = epochs decide; otherwise stop after this many optimizer steps
+  lr: 6.0e-5
+  lr_schedule: cosine             # cosine | constant
+  warmup_ratio: 0.03
+  weight_decay: 0.1
+  adam_beta1: 0.9
+  adam_beta2: 0.99
+  grad_clip: 0.5
+  beta: 0.06                      # KL penalty towards the reference policy; 0 = no KL and no reference pass (~12% faster)
+  scale_rewards: true             # advantage = (R - group mean) / (group std + adv_eps); false = R - group mean
+  adv_eps: 1.0e-4
+  skip_zero_spread: false         # true = groups whose rollouts all got the same reward are left out of the update
+  lora_r: 32
+  lora_alpha: 64
+  lora_dropout: 0.0
+  lora_targets: llm+audio               # llm = q,k,v,o,gate,up,down of the language model; llm+audio = also audio adapter
+  grad_ckpt: all                  # gradient checkpointing: all (least memory) | every_2 | none (fastest, most memory)
+  head_ckpt: true                 # checkpoint the output layer (saves ~3 GB of logits per clip at G=8)
+  head_chunk: 1024                # completion tokens per output-layer chunk
+  sync_check_max_abs: 0.1         # per-step weight-sync check: mean |log-prob vLLM - trainer| per token above this ...
+  sync_check_action: stop         # ... stop | warn
+
+reward:
+  esr: 1.0                        # R = esr * ESR + ectr * ECTR + length * R_len
+  ectr: 0.5
+  length: 0.2
+  tau1: 280                       # words: full length reward up to tau1, zero from tau2
+  tau2: 360
+  examiner_max_words: 300         # the examiner reads only the first N words (as the competition scorer does)
+
+examiner:
+  backend: api                    # api (OpenRouter) | local (vLLM server, scripts/launch_examiner.sh)
+  max_fail_rate: 0.05             # stop the run if more than this share of a step's captions cannot be scored
+  api:
+    model: qwen/qwen3.7-flash
+    provider: alibaba             # pin the provider (prompt caching is per provider); "" = let OpenRouter route
+    prompt_version: v4            # rime_grpo/examiner/api_prompts.py
+    cache: true                   # explicit caching of the static system prompt (-40% cost)
+    warmup_after_s: 240           # cache lives ~5 min: if idle longer than this, one call goes first and writes it
+    concurrency: 64               # calls in flight, all GPUs together
+    min_concurrency: 4            # floor when rate-limited (concurrency is halved on a 429 and grows back)
+    rpm: 0                        # requests per minute cap, all GPUs together; 0 = no cap
+    max_retries: 6                # per call: 429 / 5xx / timeout / bad JSON, exponential backoff with jitter
+    backoff_base_s: 1.0
+    backoff_max_s: 30.0
+    timeout_s: 90
+    max_tokens: 1500
+  local:
+    base_url: http://127.0.0.1:8001/v1
+    concurrency: 128
+
+vllm:                             # the in-process rollout engine of each GPU
+  gpu_memory_utilization: 0.56
+  max_model_len: 6144
+  max_num_seqs: 128
+  max_num_batched_tokens: 8192
+
+eval:
+  clips: 64                       # held-out clips (never trained on), greedy caption each, scored by the examiner
+  every: 50                       # steps between evaluations; 0 = off
+  at_start: true                  # also evaluate before the first update (baseline)
+
+ckpt:
+  every: 50                       # steps between checkpoints (one is always written at the end and on Ctrl-C)
+  keep_last: 3                    # older ones are deleted; the best one by eval reward is kept as well
+
+log:
+  verbose: false                  # true = per-phase lines of every GPU on the console as well
+  plots_every: 10                 # steps between dashboard.png updates
+  samples_every: 25               # steps between dumps of best / worst rollouts (runs/<run>/samples/)
+
+hw:                               # normally set by a hardware profile (configs/hw/)
+  name: ada2x48
+  gpus: [0, 1]                    # one trainer process per GPU
+  cpu_affinity: []                # one cpu list per GPU ("0-31,64-95"); [] = no pinning

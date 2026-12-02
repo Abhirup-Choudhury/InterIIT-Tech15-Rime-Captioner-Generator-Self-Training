@@ -1,0 +1,129 @@
+# Every key of the alternating RL loop. This file is the schema: unknown keys are rejected, values keep their type.
+# Precedence: default.yaml < configs/hw/<hw>.yaml < --config file < launcher flags < --set key=value
+run_name: ""
+seed: 2026
+
+data:
+  subset: train          # loop/data/<subset>.txt (train = the 9,151 usable clips of sample_10k outside the held-out sets)
+  limit: 0               # first N clips after the seeded order; 0 = all
+  swap_each_pass: true   # fixed batches alternate A, B, A, B; every second pass swaps them (loop/batching.py)
+  eval_subset: test64    # held-out clips (never in train)
+
+run:
+  pattern: [P1, P2]      # repeated: P1 = captioner step, P2 = generator step
+  max_steps: 0           # total steps (P1 and P2 counted); 0 = until max_hours
+  max_hours: 20.0        # wall-clock budget over all sessions of the run; 0 = no limit
+  stop_margin_min: 12.0  # stop this early enough for the last checkpoint + evaluation
+
+hw:
+  name: ada2x48
+  gpus: [0, 1]
+  cpu_affinity: ["0-31,64-95", "32-63,96-127"]
+  cpu_workers_per_gpu: 16
+
+vllm:
+  gpu_memory_utilization: 0.50
+  max_model_len: 6144
+  max_num_seqs: 128
+  max_num_batched_tokens: 8192
+
+captioner:
+  model: models/moss_r1_grpo200
+  lora_r: 32
+  lora_alpha: 64
+  lora_targets: llm+audio
+  grad_ckpt: all
+  head_chunk: 1024
+  clips_per_step: 32
+  G: 4
+  temperature: 0.8
+  top_p: 0.95
+  top_k: 50
+  max_new_tokens: 768    # about 2 tokens per word: room for 300 words, cuts runaway captions
+  lr: 6.0e-5
+  lr_schedule: cosine    # cosine | constant (progress = the larger of steps/max_steps and hours/max_hours)
+  min_lr_ratio: 0.1
+  warmup_steps: 3        # P1 steps
+  adam_beta1: 0.9
+  adam_beta2: 0.99
+  weight_decay: 0.1
+  beta: 0.06             # KL to C0 (k3 estimator); the starting (and lowest) strength when kl_target > 0
+  kl_target: 0.01        # adjustable KL penalty: above it the strength is multiplied by kl_beta_step, below half of it
+  kl_beta_step: 1.5      # divided again; never under beta (or the floor a rollback set) or over kl_beta_max. 0 = fixed beta
+  kl_beta_max: 0.5
+  adv_std_floor: 0.05    # advantage = (R - mean) / max(std, floor): captions that score almost the same push less; 0 = off
+  adv_sigma_ref: false   # also floor the advantage std at the running mean of the within-group std (sigma_ref); see PLAN M1/M2
+  adv_clip: 0.0          # clip |advantage| at this (0 = off)
+  beta_raw: 0.0          # KL strength in reward units: beta = max(controller, beta_raw / floor); 0 = off (~0.02 recommended)
+  update_rms_max: 0.0    # trust region: RMS of the LoRA update per step <= this x lr (0 = off; 1.0 recommended: Adam steps are ~1 x lr early on, so lower values clip normal steps)
+  rollback_max: 3        # drift (max_kl_per_tok / max_truncated_share): restore a healthy captioner and go on, this many
+                         # times; the next time restore and freeze the captioner (generator trains alone). 0 = stop the run
+  rollback_keep: 3       # healthy snapshots remembered; a rollback restores the oldest of them
+  rollback_healthy_kl: 0.015   # weights are healthy if their captions had KL at most this and few hit the length limit
+  rollback_lr_mult: 0.5  # each rollback: learning rate times this (and warm-up again, fresh AdamW state) ...
+  rollback_beta_mult: 2.0      # ... and the lowest KL strength times this
+  grad_clip: 0.5
+  skip_zero_spread: true
+  sync_check_max_abs: 0.1
+  sync_check_action: stop   # stop | warn
+  max_kl_per_tok: 0.05      # drift guard: stop (no checkpoint) above this KL to C0; 0 = off (stable runs stay near 0.02)
+  max_truncated_share: 0.08 # drift guard: stop if more captions than this hit max_new_tokens; 0 = off
+  w_claim: 0.6
+  w_audio: 0.4
+  w_length: 0.2
+
+generator:
+  ckpt: generator_map_v2_code/generator_f5_ctrl/checkpoints/ctrl_v2/b/final
+  precision: tf32        # fp32 | tf32  (bf16 deliberately not offered)
+  compile: true          # torch.compile of the DiT + cross-attention blocks for rendering
+  nfe: 16                # sampling steps of phase-2 rollouts (they are the training targets)
+  roundtrip_nfe: 16      # sampling steps of the phase-1 round-trip render (reward only)
+  w: 2.0
+  uncond_map: true
+  rescale: 0.7
+  max_batch: 16
+  dsp_stage: true
+  descriptions_per_step: 32
+  G: 4
+  lora_r: 32
+  lora_alpha: 32
+  lr_lora: 2.0e-5
+  lr_new: 2.0e-6
+  warmup_steps: 3        # P2 steps
+  beta: 0.025
+  max_grad_norm: 1.0
+  w_dsp: 0.5
+  w_cap: 0.2
+  w_div: 0.2
+  div_gate: 0.5
+  dead_db: -55.0
+  dead_penalty: 1.0
+  cer_margin: 0.05
+  weighting: z           # z = GROW's mean-zero z-score weights | softmax = positive weights G*softmax(w/tau) (bounded loss)
+  tau: 0.5               # softmax temperature, in z-score units
+  crn: false             # one (x0, t) draw shared by the G rollouts of a description (common random numbers)
+  epochs: 1              # optimizer steps per rollout batch (fresh flow noise each; the regression is exact to reuse)
+  div_relative: false    # diversity gate relative to the group's median dsp instead of the absolute div_gate
+  z_floor: 1.0e-6        # a stream whose std in the group is below this carries no weight (raise to ~0.02)
+  judge_groups: [A2_speaker_channel, B_voice, C_sounds, D_intent]
+
+converter:
+  profile: loop/converter/loop_qwen37.toml
+  max_concurrent_per_gpu: 80
+  max_fail_rate: 0.05    # a step with more failed conversions stops the run
+  max_usd: 45.0          # cumulative spend of the run; 0 = no limit
+
+eval:
+  every: 20              # steps; 0 = no periodic evaluation
+  at_start: true
+  clips: 64
+
+ckpt:
+  every: 6               # steps
+  keep_last: 2           # plus the best captioner and best generator exports under best/
+
+log:
+  verbose: false
+  plots_every: 2
+  samples_every: 2
+  tensorboard: true

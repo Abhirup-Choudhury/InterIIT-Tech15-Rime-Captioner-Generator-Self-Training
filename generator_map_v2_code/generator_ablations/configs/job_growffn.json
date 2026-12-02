@@ -1,0 +1,21 @@
+{
+ "name": "r2_growffn_job",
+ "job": "growffn",
+ "what": "Test C: Grow-FFN (G-Freeze) from SPRING_F5",
+ "probe": {
+  "set": "val_400",
+  "n": 30,
+  "k": 4,
+  "profile": "nojudge"
+ },
+ "f5_config": "configs/f5_growffn.json",
+ "ctrl_config": "configs/ctrl_growffn.json",
+ "grow_blocks": 8,
+ "probe_ckpts": [
+  "s1000",
+  "final"
+ ],
+ "eval_overrides": {
+  "dsp_groups": "safe"
+ }
+}
