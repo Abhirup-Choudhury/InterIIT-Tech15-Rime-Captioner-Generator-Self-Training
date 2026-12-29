@@ -8,8 +8,13 @@ The step-by-step guide for every part is `REPRODUCE.md`.
 
 ## Contributors:
 1. [@Abhirup-Choudhury](https://github.com/Abhirup-Choudhury)
-2. [@CodeitupwithSatya](https://github.com/CodeitupwithSatya)
-3. [@shivanshtiwari1911](https://github.com/shivanshtiwari1911)
+2. [@priyanshkeshari](https://github.com/priyanshkeshari)
+3. [@Jeevesh23](https://github.com/)
+4. [@AkshatRai07](https://github.com/AkshatRai07)
+5. [@RahulGupta2116](https://github.com/RahulGupta2116)
+6. [@CodeitupwithSatya](https://github.com/CodeitupwithSatya)
+7. [@shivanshtiwari1911](https://github.com/shivanshtiwari1911)
+8. [@Shreyas-Khanra](https://github.com/Shreyas-Khanra)
 ---
 ### Technical Presentation: [click here](https://abhirup-choudhury.github.io/InterIIT-Tech15-Rime-Captioner-Generator-Self-Training/presentation.html)
 ### Technical Report: [click here](https://abhirup-choudhury.github.io/InterIIT-Tech15-Rime-Captioner-Generator-Self-Training/technical_report.pdf)
