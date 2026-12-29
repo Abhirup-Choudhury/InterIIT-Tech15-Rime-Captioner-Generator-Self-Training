@@ -11,7 +11,7 @@ The step-by-step guide for every part is `REPRODUCE.md`.
 2. [@CodeitupwithSatya](https://github.com/CodeitupwithSatya)
 3. [@shivanshtiwari1911](https://github.com/shivanshtiwari1911)
 ---
-### Technical Presentation: [click here]([/presentation.html](https://abhirup-choudhury.github.io/InterIIT-Tech15-Rime-Captioner-Generator-Self-Training/presentation.html))
+### Technical Presentation: [click here](https://abhirup-choudhury.github.io/InterIIT-Tech15-Rime-Captioner-Generator-Self-Training/presentation.html)
 ### Technical Report: [click here](https://abhirup-choudhury.github.io/InterIIT-Tech15-Rime-Captioner-Generator-Self-Training/technical_report.pdf)
 ---
 ## 1. Systems and weights
