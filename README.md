@@ -7,6 +7,13 @@
 The step-by-step guide for every part is `REPRODUCE.md`. This page lists what you need, the one command per part,
 and where every prompt, seed, batch size and data order is fixed.
 
+
+## Contributors:
+1. [@Abhirup-Choudhury](https://github.com/Abhirup-Choudhury)
+2. [@CodeitupwithSatya](https://github.com/CodeitupwithSatya)
+---
+## Technical Presentation (open in browser): [presentation.html](/presentation.html)
+## Technical Report: [technical_report.pdf](/technical_report.pdf)
 ## 1. Systems and weights
 
 There are two rounds: **round 0** (zero-shot baselines) and **round 1**, the only training round. Round 1 has three
