@@ -1,15 +1,18 @@
 # Outputs of the frozen systems
 
+All four commands are run with `--seed 20261203`, the seed released with the evaluation inputs; `--seed 0` gives the
+seeds written in freeze.txt (see the top-level README, "Changes after the freeze").
+
 These four commands write the submitted outputs: final round (round 1: captioner c2, generator g2 + DSP) and round 0
 (public models, unchanged). Run them from the repository root with `rime_grpo/.venv/bin/python` (built by
 `repro/setup_envs.sh core`), one GPU each (`CUDA_VISIBLE_DEVICES`). Nothing is selected by hand. No API is called.
 
 | System | Command | Input (JSONL, one per line) | Output |
 |---|---|---|---|
-| Captioner, final (c2) | `captioner_outputs.py --recipe final --model DIR/captioner_c2_combined --audio-dir hi=HI_CLIPS_DIR ta=TA_CLIPS_DIR --out OUT` | folders of audio clips (`hi=`/`ta=` give the language; id = file name), or `--items` CSV/JSONL with id, audio [, language] | `OUT/captions.csv` (`clip_id,language,description`) and `OUT/captions.jsonl` |
-| Captioner, round 0 | `captioner_outputs.py --recipe round0 --model DIR/MOSS-Audio-8B-Instruct --audio-dir hi=HI_CLIPS_DIR ta=TA_CLIPS_DIR --out OUT` | the same (a given language is not passed to the model) | `OUT/captions.csv` and `OUT/captions.jsonl` |
-| Generator, final (g2 + DSP) | `generator_outputs.py --generator DIR/generator_g2_combined --items hindi_descriptions.csv tamil_descriptions.csv --out OUT` | the organizers' CSVs: `description_id,language,text,description` (or JSONL) | `OUT/final/<item_id>/<k>.wav`, k = 0..9, 24 kHz |
-| Generator, round 0 | `round0_generator.py --items hindi_descriptions.csv tamil_descriptions.csv --out OUT` | the same | `OUT/run/indic-parler-tts/<item_id>/<k>.wav`, k = 0..9 |
+| Captioner, final (c2) | `captioner_outputs.py --recipe final --model DIR/captioner_c2_combined --audio-dir hi=HI_CLIPS_DIR ta=TA_CLIPS_DIR --out OUT --seed 20261203` | folders of audio clips (`hi=`/`ta=` give the language; id = file name), or `--items` CSV/JSONL with id, audio [, language] | `OUT/captions.csv` (`clip_id,language,description`) and `OUT/captions.jsonl` |
+| Captioner, round 0 | `captioner_outputs.py --recipe round0 --model DIR/MOSS-Audio-8B-Instruct --audio-dir hi=HI_CLIPS_DIR ta=TA_CLIPS_DIR --out OUT --seed 20261203` | the same (a given language is not passed to the model) | `OUT/captions.csv` and `OUT/captions.jsonl` |
+| Generator, final (g2 + DSP) | `generator_outputs.py --generator DIR/generator_g2_combined --items hindi_descriptions.csv tamil_descriptions.csv --out OUT --seed 20261203` | the organizers' CSVs: `description_id,language,text,description` (or JSONL) | `OUT/final/<item_id>/<k>.wav`, k = 0..9, 24 kHz |
+| Generator, round 0 | `round0_generator.py --items hindi_descriptions.csv tamil_descriptions.csv --out OUT --seed 20261203` | the same | `OUT/run/indic-parler-tts/<item_id>/<k>.wav`, k = 0..9 |
 
 Input files: CSV or JSONL; accepted column names are in `inputs.py` (`description_id` / `item_id` / `clip_id` for the id,
 `hi` / `ta` / `hindi` / `tamil` for the language). Several files can be given to one `--items`.
@@ -35,8 +38,10 @@ Input files: CSV or JSONL; accepted column names are in `inputs.py` (`descriptio
   The mid-term run used transformers on Kaggle; this uses vLLM, so a few tokens can differ.
 - **Shared GPU:** the defaults (CUDA graphs, `--gpu-mem 0.85`) want a mostly free 48 GB GPU. On a GPU shared with
   other jobs, `--enforce-eager` skips the CUDA-graph capture (about 16 GB) and `--gpu-mem` lowers vLLM's budget.
-  Prompts, model and greedy decoding are unchanged, but eager and graph execution are not guaranteed bit-identical,
-  so produce the submitted outputs with the defaults. `outputs_info.json` records `enforce_eager`.
+  Prompts, model and greedy decoding are unchanged, but eager and graph execution are not guaranteed bit-identical.
+  `outputs_info.json` records `enforce_eager`. The submitted captions were produced on 24 GB GPUs with
+  `--enforce-eager --gpu-mem 0.92`, where the defaults do not fit (top-level README, "How the submitted outputs were
+  produced").
 - **Truncation:** `outputs_info.json` counts the descriptions that hit `max_new_tokens`. No description is cut
   afterwards.
 

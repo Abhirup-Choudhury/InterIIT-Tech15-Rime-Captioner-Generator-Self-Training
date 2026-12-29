@@ -89,6 +89,7 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=8, help="CPU processes for the DSP measurements")
     ap.add_argument("--gpu-mem", type=float, default=0.85)
+    ap.add_argument("--seed", type=int, default=0, help="vLLM engine seed (decoding is greedy, so outputs do not depend on it)")
     ap.add_argument("--enforce-eager", action="store_true",
                     help="no CUDA graphs (less GPU memory, slower); only for a GPU shared with other jobs. Off by default,\n"
                          "as in the evaluation")
@@ -125,7 +126,7 @@ def main() -> int:
     llm = LLM(model=str(Path(a.model).resolve()), gpu_memory_utilization=a.gpu_mem, max_model_len=dec["max_model_len"],
               max_num_seqs=64, max_num_batched_tokens=8192, enable_prefix_caching=True,
               distributed_executor_backend="external_launcher", enable_extensible_kv_cache=False,
-              limit_mm_per_prompt={"audio": 1}, seed=0, trust_remote_code=True, enforce_eager=a.enforce_eager)
+              limit_mm_per_prompt={"audio": 1}, seed=a.seed, trust_remote_code=True, enforce_eager=a.enforce_eager)
 
     def audio(i):
         y, sr = dc.sf.read(i["audio"], dtype="float32", always_2d=True)
@@ -192,7 +193,7 @@ def main() -> int:
             "inputs": ({"audio_dir": a.audio_dir} if a.audio_dir else
                        {str(Path(p).resolve()): hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in a.items}),
             "n": len(rows), "language_from_lid": sorted(lid_raw),
-            "decoding": {"greedy": True, **dec}, "enforce_eager": a.enforce_eager, "system_prompt_sha256": hashlib.sha256(system.encode()).hexdigest(),
+            "decoding": {"greedy": True, **dec}, "seed": a.seed, "enforce_eager": a.enforce_eager, "system_prompt_sha256": hashlib.sha256(system.encode()).hexdigest(),
             "vllm": vllm.__version__, "seconds_generate": round(time.perf_counter() - t1, 1),
             "truncated_at_max_tokens": sum(r["finish_reason"] == "length" for r in rows)}
     (out / "outputs_info.json").write_text(json.dumps(info, indent=1))

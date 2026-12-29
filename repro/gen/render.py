@@ -23,8 +23,9 @@ REPO = Path(__file__).resolve().parents[2]
 LANG = {"hindi": "hi", "tamil": "ta", "hi": "hi", "ta": "ta"}
 
 
-def item_seed(item_id: str) -> int:
-    return int(hashlib.sha256(item_id.encode()).hexdigest()[:8], 16) % (2 ** 31)
+def item_seed(item_id: str, seed: int = 0) -> int:
+    """Seed of sample 0 of an item (sample k uses + k). --seed 0 = the frozen rule int(sha256(item_id)[:8], 16) % 2**31."""
+    return (int(hashlib.sha256(item_id.encode()).hexdigest()[:8], 16) + seed) % (2 ** 31)
 
 
 def main() -> int:
@@ -34,6 +35,7 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--nfe", type=int, default=32)
+    ap.add_argument("--seed", type=int, default=0, help="added to every item seed; 0 = the frozen seeds")
     ap.add_argument("--workdir", default="", help="where a loop ckpt/step_N is merged (default: a temp folder)")
     a = ap.parse_args()
     sys.path.insert(0, str(REPO))
@@ -50,12 +52,12 @@ def main() -> int:
     t0 = time.time()
     info = {"generator": str(Path(a.generator).resolve()), "items": a.items,
             "items_sha256": hashlib.sha256(Path(a.items).read_bytes()).hexdigest(), "k": a.k,
-            "seeds": {i["item_id"]: item_seed(i["item_id"]) for i in items}, "tf32": False}
+            "seed": a.seed, "seeds": {i["item_id"]: item_seed(i["item_id"], a.seed) for i in items}, "tf32": False}
     if todo:
         g, ginfo = load(a.generator, "cuda", nfe=a.nfe, workdir=Path(a.workdir) if a.workdir else None)
         info["load"] = ginfo
         for n, it in enumerate(todo, 1):
-            wavs = g.generate(it["text"], it["description"], LANG[it["language"]], k=a.k, seed=item_seed(it["item_id"]))
+            wavs = g.generate(it["text"], it["description"], LANG[it["language"]], k=a.k, seed=item_seed(it["item_id"], a.seed))
             d = out / it["item_id"]
             d.mkdir(exist_ok=True)
             for k, w in enumerate(wavs):

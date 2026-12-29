@@ -38,6 +38,8 @@ def main() -> int:
     ap.add_argument("--items", required=True, nargs="+", help="CSV / JSONL file(s)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--k", type=int, default=10)
+    ap.add_argument("--seed", type=int, default=0,
+                    help="sampling seed, added to every item seed (repro/gen/render.py); 0 = the frozen seeds")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -51,13 +53,13 @@ def main() -> int:
     print(f"[outputs] {len(items)} items, k = {a.k}", flush=True)
     py = sys.executable
     subprocess.run([py, str(REPO / "repro" / "gen" / "render.py"), "--generator", a.generator, "--items", str(prepared),
-                    "--out", str(out / "raw"), "--k", str(a.k)], check=True)
+                    "--out", str(out / "raw"), "--k", str(a.k), "--seed", str(a.seed)], check=True)
     subprocess.run([py, str(REPO / "repro" / "gen" / "dsp_stage.py"), "--src", str(out / "raw"), "--items",
                     str(prepared), "--out", str(out / "final"), "--k", str(a.k)], check=True)
     missing = [f"{i['item_id']}/{k}" for i in items for k in range(a.k) if not (out / "final" / i["item_id"] / f"{k}.wav").is_file()]
     info = {"generator": str(Path(a.generator).resolve()),
             "inputs": {str(Path(p).resolve()): hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in a.items},
-            "n_items": len(items), "k": a.k,
+            "n_items": len(items), "k": a.k, "seed": a.seed,
             "missing_outputs": missing, "render_info": "raw/render_info.json", "dsp_log": "final/render_log.jsonl"}
     (out / "outputs_info.json").write_text(json.dumps(info, indent=1))
     if missing:

@@ -122,3 +122,51 @@ Recorded results:
 | Upsampling | per model: bottom 5% ×2, top 5% removed (ceil); a clip one model wants upsampled stays upsampled | `repro/upsample/select_joint.py`, `captioner_upsampling/select/` |
 
 Known gaps and what was not re-run are listed in `REPRODUCE.md` §8.
+
+## Changes after the freeze
+
+On top of the frozen commit, one change, as the organizers allowed once the inputs were released. The full diff is in
+`POST_FREEZE_CHANGES.diff` (`git diff 3fca683`). It touches 4 code files, listed below, and the two READMEs that
+document the change (this file and `repro/outputs/README.md`). It changes no model, sampling setting, DSP stage or
+scoring code.
+
+- **Input reading** (`repro/outputs/inputs.py`):
+  - the item id is read from `pooled_id` first (the released CSVs repeat bare `description_id` / `clip_id` across
+    teams);
+  - `corpus_audio` is accepted as the audio column;
+  - a relative audio path is looked up from the CSV's folder upward, so `corpus/track2/...` resolves from
+    `captioner/clips.csv` inside the working folder.
+- **An explicit `--seed`** (`repro/outputs/generator_outputs.py` → `repro/gen/render.py`, and
+  `repro/outputs/captioner_outputs.py`):
+  - generator: added to every item seed;
+  - captioner: vLLM's engine seed (its decoding is greedy, so outputs do not depend on it).
+
+  `--seed 0` is the frozen behaviour. Checked: the frozen commit and this code with `--seed 0`, run on the same two
+  released descriptions (2 samples each), give bit-identical files for the model, the DSP stage and round 0.
+  `--seed 1` gives different audio.
+
+**Seed of the submitted outputs: 20261203.** This is the seed released with the evaluation inputs (`SEED.txt` in the
+team package). Every output command was run with `--seed 20261203`:
+- final generator: each item's seed is (int(sha256(pooled_id)[:8], 16) + 20261203) % 2**31, and sample k uses
+  seed + k;
+- round-0 generator: seed base 20261203 in `seed_for`;
+- captioners: vLLM engine seed 20261203 (greedy decoding).
+
+`--seed 0` reproduces the seeds written in freeze.txt.
+
+Output ids contain a `/` (e.g. `2477/hi_001`), so each generator command is preceded by one `mkdir -p` that creates
+the team folders. The commands are in `repro/outputs/README.md`.
+
+### How the submitted outputs were produced
+
+- **Inputs updated on 5 December.** After the first release (300 captioner clips), the organizers added the 60
+  captioner clips of team 7882 (30 Hindi + 30 Tamil), so `captioner/clips.csv` now has 360 rows. The 300 earlier rows
+  are unchanged, and `generator/descriptions.csv` is unchanged (same file, same 360 descriptions).
+- **Captioners (final c2 and round 0):** run on Kaggle L4 GPUs (24 GB) with `--enforce-eager --gpu-mem 0.92` added to
+  the command. The default memory setting does not fit a 24 GB GPU; prompts, model, seed and greedy decoding are the
+  same. The first 300 clips were captioned in one run, the 60 added clips in a second run with the same code, models,
+  seed and settings (its input is the 60 new rows of `clips.csv`, unchanged). The two runs' rows are put together
+  unchanged, in `clips.csv` order; each clip was described once.
+- **Generators:** the descriptions did not change, so the generator outputs are those of the first run. Final (g2 + DSP):
+  all 360 descriptions on the team's GPU. Round 0: 196 descriptions on the team's GPU and 164 on Kaggle L4 GPUs, with
+  the same command and seed; every seed depends only on the pooled id, so where an item ran does not change its seeds.

@@ -1,11 +1,12 @@
 """Evaluation inputs for the output scripts: JSONL or CSV files, one row per item.
 
 Accepted column names (the first one present is used):
-  id           item_id | description_id | clip_id | id
+  id           pooled_id | item_id | description_id | clip_id | id   (pooled_id first: the organizers' identifier)
   language     language | lang                       values: hi | ta | hindi | tamil (any case)
   text         text | transcript                     (generator inputs)
   description  description                           (generator inputs)
-  audio        audio | audio_path | path | file      (captioner inputs; relative paths are relative to the file)
+  audio        audio | corpus_audio | audio_path | path | file   (captioner inputs; a relative path is looked up from
+                                                     the file's folder upward, e.g. corpus/track2/... from captioner/clips.csv)
 
 Example (the organizers' description files): description_id,language,text,description -> hi_001, hi, "...", "...".
 Several files can be given at once (e.g. hindi_descriptions.csv tamil_descriptions.csv); ids must be unique over all.
@@ -16,9 +17,9 @@ import csv
 import json
 from pathlib import Path
 
-ALIASES = {"id": ("item_id", "description_id", "clip_id", "id"), "language": ("language", "lang"),
+ALIASES = {"id": ("pooled_id", "item_id", "description_id", "clip_id", "id"), "language": ("language", "lang"),
            "text": ("text", "transcript"), "description": ("description",),
-           "audio": ("audio", "audio_path", "path", "file")}
+           "audio": ("audio", "corpus_audio", "audio_path", "path", "file")}
 LANG = {"hi": "hindi", "hindi": "hindi", "ta": "tamil", "tamil": "tamil"}
 AUDIO_EXT = (".wav", ".flac", ".mp3", ".ogg", ".m4a")
 
@@ -63,7 +64,11 @@ def load(paths: list[str], need: tuple[str, ...]) -> list[dict]:
             it["language"] = language(it["language"])
             if it["audio"]:
                 a = Path(it["audio"])
-                it["audio"] = str((a if a.is_absolute() else p.parent / a).resolve())
+                if a.is_absolute():
+                    it["audio"] = str(a)
+                else:                   # the file's folder first, then each parent (the organizers' working folder)
+                    hits = [d / a for d in (p.resolve().parent, *p.resolve().parent.parents) if (d / a).is_file()]
+                    it["audio"] = str((hits[0] if hits else p.parent / a).resolve())
                 if not Path(it["audio"]).is_file():
                     raise SystemExit(f"{p}:{n}: audio not found: {it['audio']}")
             items.append(it)
