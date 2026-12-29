@@ -1,19 +1,19 @@
-# Team 9786: Track 2, a captioner and a generator that improve each other (Hindi + Tamil)
+# Team 9786: Track 2; a captioner and a generator that improve each other (Hindi + Tamil)
 
-- **Captioner:** audio of 30 s or less → a free-text English description of what a careful listener hears, with times
-  and numbers.
+- **Captioner:** audio of <= 30s → a free-text English description.
 - **Generator:** text + description → speech at 24 kHz.
 
-The step-by-step guide for every part is `REPRODUCE.md`. This page lists what you need, the one command per part,
-and where every prompt, seed, batch size and data order is fixed.
+The step-by-step guide for every part is `REPRODUCE.md`.
 
 
 ## Contributors:
 1. [@Abhirup-Choudhury](https://github.com/Abhirup-Choudhury)
 2. [@CodeitupwithSatya](https://github.com/CodeitupwithSatya)
+3. [@shivanshtiwari1911](https://github.com/shivanshtiwari1911)
 ---
-## Technical Presentation (open in browser): [presentation.html](/presentation.html)
-## Technical Report: [technical_report.pdf](/technical_report.pdf)
+### Technical Presentation: [click here]([/presentation.html](https://abhirup-choudhury.github.io/InterIIT-Tech15-Rime-Captioner-Generator-Self-Training/presentation.html))
+### Technical Report: [click here](https://abhirup-choudhury.github.io/InterIIT-Tech15-Rime-Captioner-Generator-Self-Training/technical_report.pdf)
+---
 ## 1. Systems and weights
 
 There are two rounds: **round 0** (zero-shot baselines) and **round 1**, the only training round. Round 1 has three
